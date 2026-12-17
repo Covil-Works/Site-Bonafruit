@@ -1,0 +1,47 @@
+:root {
+  /* Core Palette — Amazonian Export Dossier */
+  --bg-page: #faf7f2;
+  --bg-surface: #ffffff;
+  --bg-surface-muted: #f2ece2;
+  --bg-acai-deep: #240b33;
+  --bg-acai: #36134b;
+  --bg-acai-soft: #4c1d69;
+
+  --text-primary: #1a1122;
+  --text-secondary: #4e4259;
+  --text-muted: #6d6178;
+  --text-on-dark: #faf7f2;
+  --text-on-dark-muted: #d8c7e5;
+
+  --accent-leaf: #266b2b;
+  --accent-leaf-hover: #1d5522;
+  --accent-gold: #d9a404;
+  --accent-gold-soft: #fff6d6;
+  --accent-whatsapp: #188642;
+  --accent-whatsapp-hover: #126b34;
+
+  --border-subtle: #e3d9ca;
+  --border-strong: #c8b8d4;
+  --border-on-dark: rgba(250, 247, 242, 0.16);
+
+  /* Typography */
+  --font-display: 'Bricolage Grotesque', system-ui, -apple-system, sans-serif;
+  --font-sans: 'Work Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  /* Spacing & Layout */
+  --container-max: 1200px;
+  --container-pad: clamp(1.25rem, 4vw, 2.5rem);
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+
+  /* Elevation (used selectively, never combined with border on same card) */
+  --shadow-soft: 0 12px 32px -8px rgba(36, 11, 51, 0.1);
+  --shadow-float: 0 14px 28px -6px rgba(24, 134, 66, 0.35);
+
+  /* Light transitions */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 180ms;
+}
