@@ -1,4 +1,4 @@
-import { useEffect, useId, useState } from 'react';
+import { useEffect, useId, useState, type CSSProperties } from 'react';
 import { Globe, MessageCircle, Store, UtensilsCrossed } from 'lucide-react';
 import { COMPANY, buildWhatsAppUrl } from '../data/bonafruit';
 
@@ -37,9 +37,55 @@ const WHATSAPP_OPTIONS = [
   },
 ] as const;
 
+const CHOICE_DELAYS = ['0ms', '55ms', '110ms', '165ms'];
+
+/**
+ * Chat reveal stages (plays once on first open per page load):
+ * 0: typing indicator for greeting
+ * 1: greeting message visible
+ * 2: typing indicator for quick-reply options
+ * 3: greeting + all 4 options visible (done)
+ */
+type ChatStage = 0 | 1 | 2 | 3;
+
+function TypingIndicator() {
+  return (
+    <div className="whatsapp-typing" role="status" aria-label="Bonafruit está digitando">
+      <span className="whatsapp-typing-dot" />
+      <span className="whatsapp-typing-dot" />
+      <span className="whatsapp-typing-dot" />
+    </div>
+  );
+}
+
 export function WhatsAppWidget() {
   const [isOpen, setIsOpen] = useState(false);
+  const [chatStage, setChatStage] = useState<ChatStage>(() => {
+    if (
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
+      return 3;
+    }
+    return 0;
+  });
   const panelId = useId();
+
+  useEffect(() => {
+    if (!isOpen || chatStage >= 3) return undefined;
+
+    const delays: Record<0 | 1 | 2, number> = {
+      0: 650,
+      1: 240,
+      2: 600,
+    };
+
+    const timer = window.setTimeout(() => {
+      setChatStage((prev) => (prev < 3 ? ((prev + 1) as ChatStage) : prev));
+    }, delays[chatStage as 0 | 1 | 2]);
+
+    return () => window.clearTimeout(timer);
+  }, [isOpen, chatStage]);
 
   useEffect(() => {
     if (!isOpen) return undefined;
@@ -66,6 +112,8 @@ export function WhatsAppWidget() {
     };
   }, [isOpen]);
 
+  const isTyping = isOpen && (chatStage === 0 || chatStage === 2);
+
   return (
     <aside
       className={`whatsapp-widget ${isOpen ? 'is-open' : ''}`}
@@ -78,7 +126,9 @@ export function WhatsAppWidget() {
           </span>
           <div className="whatsapp-header-info">
             <strong>{COMPANY.brand}</strong>
-            <span>online · Atendimento comercial</span>
+            <span className={isTyping ? 'is-typing' : undefined}>
+              {isTyping ? 'digitando...' : 'online · Atendimento comercial'}
+            </span>
           </div>
           <button
             type="button"
@@ -92,39 +142,57 @@ export function WhatsAppWidget() {
         <div className="whatsapp-chat-body">
           <span className="whatsapp-chat-date">Hoje</span>
 
-          <div className="whatsapp-message">
-            <p>
-              Olá! Quer comprar açaí {COMPANY.brand} ou solicitar uma cotação?
-              Escolha como podemos te atender:
-            </p>
-            <time>agora</time>
-          </div>
+          {chatStage === 0 && isOpen && <TypingIndicator />}
 
-          <div className="whatsapp-choices">
-            {WHATSAPP_OPTIONS.map((option) => {
-              const Icon = option.icon;
-              return (
-                <a
-                  key={option.id}
-                  href={buildWhatsAppUrl(option.message)}
-                  target="_blank"
-                  rel="noreferrer"
-                  tabIndex={isOpen ? 0 : -1}
-                >
-                  <span className="whatsapp-contact-avatar" aria-hidden="true">
-                    <Icon size={16} />
-                  </span>
-                  <span className="whatsapp-choice-text">
-                    <strong>{option.title}</strong>
-                    <span>{option.subtitle}</span>
-                  </span>
-                  <span className="whatsapp-send-icon" aria-hidden="true">
-                    ›
-                  </span>
-                </a>
-              );
-            })}
-          </div>
+          {chatStage >= 1 && (
+            <div className="whatsapp-message whatsapp-message--enter">
+              <p>
+                Olá! Quer comprar açaí {COMPANY.brand} ou solicitar uma cotação?
+                Escolha como podemos te atender:
+              </p>
+              <time>agora</time>
+            </div>
+          )}
+
+          {chatStage === 2 && isOpen && (
+            <div className="whatsapp-typing-next">
+              <TypingIndicator />
+            </div>
+          )}
+
+          {chatStage >= 3 && (
+            <div className="whatsapp-choices">
+              {WHATSAPP_OPTIONS.map((option, idx) => {
+                const Icon = option.icon;
+                return (
+                  <a
+                    key={option.id}
+                    href={buildWhatsAppUrl(option.message)}
+                    target="_blank"
+                    rel="noreferrer"
+                    tabIndex={isOpen ? 0 : -1}
+                    className="whatsapp-choice-enter"
+                    style={
+                      {
+                        '--choice-delay': CHOICE_DELAYS[idx] ?? '165ms',
+                      } as CSSProperties
+                    }
+                  >
+                    <span className="whatsapp-contact-avatar" aria-hidden="true">
+                      <Icon size={16} />
+                    </span>
+                    <span className="whatsapp-choice-text">
+                      <strong>{option.title}</strong>
+                      <span>{option.subtitle}</span>
+                    </span>
+                    <span className="whatsapp-send-icon" aria-hidden="true">
+                      ›
+                    </span>
+                  </a>
+                );
+              })}
+            </div>
+          )}
         </div>
       </div>
 
