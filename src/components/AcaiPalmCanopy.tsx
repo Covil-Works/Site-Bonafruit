@@ -1,5 +1,7 @@
 import { useEffect, useMemo, useRef } from 'react';
 
+type FrondVariant = 'graceful' | 'upright';
+
 interface FrondSpec {
   id: string;
   originX: number;
@@ -10,6 +12,7 @@ interface FrondSpec {
   leafletCount: number;
   leafletLen: number;
   layer: 'far' | 'near';
+  variant: FrondVariant;
 }
 
 interface Leaflet {
@@ -29,7 +32,9 @@ function buildFrondPaths(spec: FrondSpec) {
 
   const stemD = `M ${spec.originX.toFixed(1)} ${spec.originY.toFixed(1)} Q ${ctrlX.toFixed(1)} ${ctrlY.toFixed(1)} ${endX.toFixed(1)} ${endY.toFixed(1)}`;
 
+  const isUpright = spec.variant === 'upright';
   const leaflets: Leaflet[] = [];
+
   for (let i = 1; i <= spec.leafletCount; i++) {
     const t = i / (spec.leafletCount + 1);
     const mt = 1 - t;
@@ -40,23 +45,28 @@ function buildFrondPaths(spec: FrondSpec) {
     const ty = 2 * mt * (ctrlY - spec.originY) + 2 * t * (endY - ctrlY);
     const tangAngle = Math.atan2(ty, tx);
 
-    const taper = Math.sin(t * Math.PI);
-    const len = spec.leafletLen * (0.48 + 0.62 * taper);
-    const width = len * 0.088;
+    const taper = isUpright
+      ? Math.pow(Math.sin(t * Math.PI), 0.72)
+      : Math.sin(t * Math.PI);
+    const len = spec.leafletLen * (isUpright ? 0.48 + 0.56 * taper : 0.4 + 0.65 * taper);
+    const width = len * (isUpright ? 0.105 : 0.082);
+    const droop = isUpright ? 0.12 : 0.24;
 
     for (const side of [-1, 1] as const) {
-      const leafAngle = tangAngle + side * (0.68 - t * 0.16);
+      // Wider angle from stem so adjacent leaflets stay separated with breathing room
+      const spread = isUpright ? 1.04 - t * 0.14 : 0.92 - t * 0.16;
+      const leafAngle = tangAngle + side * spread;
       const lx = Math.cos(leafAngle);
       const ly = Math.sin(leafAngle);
       const nx = -ly;
       const ny = lx;
 
       const tipX = px + lx * len;
-      const tipY = py + ly * len + len * 0.16;
-      const midX = px + lx * len * 0.52 + nx * width * side;
-      const midY = py + ly * len * 0.52 + ny * width * side + len * 0.05;
-      const mid2X = px + lx * len * 0.52 - nx * width * 0.45 * side;
-      const mid2Y = py + ly * len * 0.52 - ny * width * 0.45 * side + len * 0.05;
+      const tipY = py + ly * len + len * droop;
+      const midX = px + lx * len * 0.48 + nx * width * side;
+      const midY = py + ly * len * 0.48 + ny * width * side + len * (droop * 0.36);
+      const mid2X = px + lx * len * 0.5 - nx * width * 0.42 * side;
+      const mid2Y = py + ly * len * 0.5 - ny * width * 0.42 * side + len * (droop * 0.36);
 
       leaflets.push({
         d: `M ${px.toFixed(1)} ${py.toFixed(1)} Q ${midX.toFixed(1)} ${midY.toFixed(1)} ${tipX.toFixed(1)} ${tipY.toFixed(1)} Q ${mid2X.toFixed(1)} ${mid2Y.toFixed(1)} ${px.toFixed(1)} ${py.toFixed(1)} Z`,
@@ -69,48 +79,79 @@ function buildFrondPaths(spec: FrondSpec) {
 
 const FROND_SPECS: FrondSpec[] = [
   {
-    id: 'far-top',
-    originX: 1180,
-    originY: -30,
-    length: 620,
-    angleDeg: 152,
-    arch: 95,
-    leafletCount: 16,
-    leafletLen: 150,
-    layer: 'far',
-  },
-  {
-    id: 'far-mid',
-    originX: 1240,
-    originY: 190,
-    length: 560,
-    angleDeg: 172,
-    arch: 75,
-    leafletCount: 14,
+    id: 'near-upright',
+    originX: 1195,
+    originY: 575,
+    length: 440,
+    angleDeg: 234,
+    arch: 135,
+    leafletCount: 13,
     leafletLen: 135,
-    layer: 'far',
-  },
-  {
-    id: 'near-top',
-    originX: 1140,
-    originY: -20,
-    length: 540,
-    angleDeg: 142,
-    arch: 80,
-    leafletCount: 15,
-    leafletLen: 130,
     layer: 'near',
+    variant: 'upright',
   },
   {
-    id: 'near-low',
-    originX: 1220,
-    originY: 360,
+    id: 'far-arch',
+    originX: 1175,
+    originY: 550,
+    length: 485,
+    angleDeg: 210,
+    arch: 165,
+    leafletCount: 16,
+    leafletLen: 145,
+    layer: 'far',
+    variant: 'graceful',
+  },
+  {
+    id: 'near-sweep',
+    originX: 1165,
+    originY: 585,
     length: 460,
     angleDeg: 194,
-    arch: 60,
-    leafletCount: 12,
-    leafletLen: 115,
+    arch: 160,
+    leafletCount: 15,
+    leafletLen: 140,
     layer: 'near',
+    variant: 'graceful',
+  },
+  {
+    id: 'far-top',
+    originX: 1215,
+    originY: 115,
+    length: 410,
+    angleDeg: 158,
+    arch: 95,
+    leafletCount: 13,
+    leafletLen: 130,
+    layer: 'far',
+    variant: 'upright',
+  },
+];
+
+const LEFT_FROND_SPECS: FrondSpec[] = [
+  {
+    id: 'left-upright',
+    originX: -20,
+    originY: 560,
+    length: 410,
+    angleDeg: -38,
+    arch: 120,
+    leafletCount: 13,
+    leafletLen: 130,
+    layer: 'far',
+    variant: 'upright',
+  },
+  {
+    id: 'left-sweep',
+    originX: -25,
+    originY: 525,
+    length: 360,
+    angleDeg: -18,
+    arch: 110,
+    leafletCount: 12,
+    leafletLen: 120,
+    layer: 'near',
+    variant: 'graceful',
   },
 ];
 
@@ -130,9 +171,14 @@ export function AcaiPalmCanopy({ variant = 'hero' }: AcaiPalmCanopyProps) {
       ...spec,
       ...buildFrondPaths(spec),
     }));
+    const left = LEFT_FROND_SPECS.map((spec) => ({
+      ...spec,
+      ...buildFrondPaths(spec),
+    }));
     return {
       far: built.filter((f) => f.layer === 'far'),
       near: built.filter((f) => f.layer === 'near'),
+      left,
     };
   }, []);
 
@@ -218,7 +264,7 @@ export function AcaiPalmCanopy({ variant = 'hero' }: AcaiPalmCanopyProps) {
         <svg
           className="palm-layer palm-layer-far"
           viewBox="0 0 1200 620"
-          preserveAspectRatio="xMaxYMin slice"
+          preserveAspectRatio="xMaxYMax slice"
         >
           {layers.far.map((frond) => (
             <g key={frond.id}>
@@ -235,7 +281,7 @@ export function AcaiPalmCanopy({ variant = 'hero' }: AcaiPalmCanopyProps) {
         <svg
           className="palm-layer palm-layer-near"
           viewBox="0 0 1200 620"
-          preserveAspectRatio="xMaxYMin slice"
+          preserveAspectRatio="xMaxYMax slice"
         >
           {layers.near.map((frond) => (
             <g key={frond.id}>
@@ -247,6 +293,25 @@ export function AcaiPalmCanopy({ variant = 'hero' }: AcaiPalmCanopyProps) {
           ))}
         </svg>
       </div>
+
+      {variant === 'hero' && (
+        <div className="palm-scroll-left">
+          <svg
+            className="palm-layer palm-layer-left"
+            viewBox="0 0 1200 620"
+            preserveAspectRatio="xMinYMax slice"
+          >
+            {layers.left.map((frond) => (
+              <g key={frond.id}>
+                <path d={frond.stemD} className="palm-stem" />
+                {frond.leaflets.map((leaf, idx) => (
+                  <path key={idx} d={leaf.d} className="palm-leaflet" />
+                ))}
+              </g>
+            ))}
+          </svg>
+        </div>
+      )}
     </div>
   );
 }

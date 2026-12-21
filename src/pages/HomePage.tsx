@@ -1,19 +1,213 @@
-﻿import { type CSSProperties } from 'react';
+﻿import { useEffect, useState, type CSSProperties } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Globe2, MessageCircle } from 'lucide-react';
+import {
+  ArrowLeft,
+  ArrowRight,
+  Globe2,
+  MessageCircle,
+} from 'lucide-react';
 import {
   CERTIFICATIONS,
   COMPANY,
   NUTRIENTS,
   buildWhatsAppUrl,
 } from '../data/bonafruit';
+import { AcaiPalmCanopy } from '../components/AcaiPalmCanopy';
 import { FluidWaveDivider, HeroFluidBackdrop } from '../components/FluidVectors';
 import { ProcessShowcase } from '../components/ProcessShowcase';
 import { PageMeta } from '../components/PageMeta';
 import { useReveal } from '../hooks/useReveal';
 
-const LINE_DELAYS = ['0ms', '75ms'];
 const NUTRIENT_DELAYS = ['0ms', '55ms', '100ms', '140ms'];
+
+interface FeaturedProductSlide {
+  slug: string;
+  line: string;
+  name: string;
+  description: string;
+  image: string;
+  alt: string;
+  ctaTo: string;
+  ctaLabel: string;
+}
+
+const FEATURED_SLIDES: FeaturedProductSlide[] = [
+  {
+    slug: 'polpa-1kg',
+    line: 'Linha de Polpas',
+    name: 'Polpa de Açaí 1kg',
+    description:
+      'Polpa pura pasteurizada e congelada em pacotes de 1kg (8%, 12% e 14% de sólidos) para food service e varejo.',
+    image: '/images/polpa-1kg.webp',
+    alt: 'Embalagem de Polpa de Açaí Bonafruit 1kg',
+    ctaTo: '/produtos/polpa-1kg',
+    ctaLabel: 'Ver Polpa 1kg',
+  },
+  {
+    slug: 'sorbet-220g-tradicional',
+    line: 'Linha Sorbet',
+    name: 'Sorbet 220g Tradicional',
+    description:
+      'Açaí pronto para consumo em potes de 220g com granola nos sabores Tradicional, Banana, Morango e Guaraná.',
+    image: '/images/sorbet-220g-tradicional.webp',
+    alt: 'Pote de Sorbet Bonafruit 220g Tradicional',
+    ctaTo: '/produtos/sorbet-220g-tradicional',
+    ctaLabel: 'Ver Sorbet 220g',
+  },
+  {
+    slug: 'polpa-170kg',
+    line: 'Linha de Polpas',
+    name: 'Polpa de Açaí 170kg',
+    description:
+      'Tambor industrial de 170kg com formulações convencional e orgânica para indústrias de alimentos e exportação.',
+    image: '/images/polpa-170kg.webp',
+    alt: 'Tambor de Polpa de Açaí Bonafruit 170kg',
+    ctaTo: '/produtos/polpa-170kg',
+    ctaLabel: 'Ver Polpa 170kg',
+  },
+  {
+    slug: 'sorbet-caixa-5kg-10kg',
+    line: 'Linha Sorbet',
+    name: 'Sorbet Caixa 5kg e 10kg',
+    description:
+      'Caixas térmicas de 5kg e 10kg desenvolvidas para sorveterias, buffets, restaurantes e redes de food service.',
+    image: '/images/sorbet-caixa-banana.webp',
+    alt: 'Caixas de Sorbet Bonafruit 5kg e 10kg',
+    ctaTo: '/produtos/sorbet-caixa-5kg-10kg',
+    ctaLabel: 'Ver Caixa 5kg e 10kg',
+  },
+];
+
+const SLIDE_TRACK_ITEMS = [
+  ...FEATURED_SLIDES,
+  FEATURED_SLIDES[0],
+  FEATURED_SLIDES[1],
+];
+
+function ProductShowcaseCarousel({ visible }: { visible: boolean }) {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [isTransitioning, setIsTransitioning] = useState(true);
+  const [paused, setPaused] = useState(false);
+  const total = FEATURED_SLIDES.length;
+
+  useEffect(() => {
+    if (paused) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const timer = window.setInterval(() => {
+      setIsTransitioning(true);
+      setActiveIndex((prev) => prev + 1);
+    }, 3400);
+    return () => window.clearInterval(timer);
+  }, [paused]);
+
+  const handleTransitionEnd = () => {
+    if (activeIndex >= total) {
+      setIsTransitioning(false);
+      setActiveIndex(activeIndex % total);
+    }
+  };
+
+  const handlePrev = () => {
+    setIsTransitioning(true);
+    setActiveIndex((prev) => (prev - 1 + total) % total);
+  };
+
+  const handleNext = () => {
+    setIsTransitioning(true);
+    setActiveIndex((prev) => (prev + 1 > total ? 1 : prev + 1));
+  };
+
+  const currentDot = activeIndex % total;
+
+  return (
+    <div
+      className={`product-carousel reveal ${visible ? 'is-visible' : ''}`}
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      onFocus={() => setPaused(true)}
+      onBlur={() => setPaused(false)}
+    >
+      <div className="carousel-stage">
+        <button
+          type="button"
+          className="carousel-arrow carousel-arrow--prev"
+          aria-label="Produto anterior"
+          onClick={handlePrev}
+        >
+          <ArrowLeft size={18} />
+        </button>
+
+        <div className="carousel-viewport">
+          <div
+            className="carousel-track"
+            onTransitionEnd={handleTransitionEnd}
+            style={
+              {
+                '--slide-index': activeIndex,
+                transition: isTransitioning
+                  ? 'transform 520ms cubic-bezier(0.23, 1, 0.32, 1)'
+                  : 'none',
+              } as CSSProperties
+            }
+          >
+            {SLIDE_TRACK_ITEMS.map((item, idx) => (
+              <div key={`${item.slug}-${idx}`} className="carousel-slide">
+                <article className="fluid-line-card">
+                  <div className="fluid-line-body">
+                    <span className="carousel-line-label">{item.line}</span>
+                    <h3>{item.name}</h3>
+                    <p>{item.description}</p>
+                    <Link to={item.ctaTo} className="btn btn-primary">
+                      {item.ctaLabel}
+                      <ArrowRight size={16} className="icon-arrow-right" />
+                    </Link>
+                  </div>
+                  <div className="fluid-line-media">
+                    <Link to={item.ctaTo} className="line-slide-link">
+                      <img
+                        src={item.image}
+                        alt={item.alt}
+                        className="line-slide-img"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </Link>
+                  </div>
+                </article>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <button
+          type="button"
+          className="carousel-arrow carousel-arrow--next"
+          aria-label="Próximo produto"
+          onClick={handleNext}
+        >
+          <ArrowRight size={18} />
+        </button>
+      </div>
+
+      <div className="carousel-dots-row" role="tablist" aria-label="Selecionar produto em destaque">
+        {FEATURED_SLIDES.map((slide, idx) => (
+          <button
+            key={slide.slug}
+            type="button"
+            role="tab"
+            aria-selected={idx === currentDot}
+            aria-label={`Ver ${slide.name}`}
+            className={`line-carousel-dot ${idx === currentDot ? 'is-active' : ''}`}
+            onClick={() => {
+              setIsTransitioning(true);
+              setActiveIndex(idx);
+            }}
+          />
+        ))}
+      </div>
+    </div>
+  );
+}
 
 export function HomePage() {
   const whatsappUrl = buildWhatsAppUrl(
@@ -32,6 +226,7 @@ export function HomePage() {
 
       {/* 1. Hero: Hierarquia clara (Desde 2005 + Exportação + Certificações logo no início) */}
       <section className="fluid-hero">
+        <AcaiPalmCanopy />
         <div className="container fluid-hero-grid">
           <div className="hero-copy-col">
             <h1 className="fluid-hero-title">
@@ -86,7 +281,7 @@ export function HomePage() {
 
       <FluidWaveDivider topColor="#FAF7F2" bottomColor="#FFFFFF" />
 
-      {/* 2. Linhas de Produto */}
+      {/* 2. Carrossel unificado de produtos (2 itens visíveis por vez) */}
       <section className="section" style={{ backgroundColor: '#FFFFFF' }}>
         <div className="container">
           <div className="section-header">
@@ -103,58 +298,8 @@ export function HomePage() {
             </Link>
           </div>
 
-          <div ref={linesReveal.ref} className="line-split">
-            <article
-              className={`fluid-line-card reveal ${linesReveal.visible ? 'is-visible' : ''}`}
-              style={{ '--reveal-delay': LINE_DELAYS[0] } as CSSProperties}
-            >
-              <div className="fluid-line-body">
-                <h3>Linha de Polpas</h3>
-                <p>
-                  Polpa pura pasteurizada e congelada em sachês de 100g, pacotes
-                  de 1kg, baldes de 18kg e tambores de 170kg (8%, 12% e 14% de
-                  sólidos).
-                </p>
-                <Link to="/produtos?linha=polpa" className="btn btn-primary">
-                  Ver linha Polpas
-                  <ArrowRight size={16} className="icon-arrow-right" />
-                </Link>
-              </div>
-              <div className="fluid-line-media">
-                <img
-                  src="/images/polpa-1kg.webp"
-                  alt="Embalagem de Polpa de Açaí Bonafruit 1kg"
-                  loading="lazy"
-                  decoding="async"
-                />
-              </div>
-            </article>
-
-            <article
-              className={`fluid-line-card reveal ${linesReveal.visible ? 'is-visible' : ''}`}
-              style={{ '--reveal-delay': LINE_DELAYS[1] } as CSSProperties}
-            >
-              <div className="fluid-line-body">
-                <h3>Linha Sorbet</h3>
-                <p>
-                  Açaí pronto para consumo em potes de 220g com granola
-                  (Tradicional, Banana, Morango e Guaraná) e caixas de 5kg e
-                  10kg.
-                </p>
-                <Link to="/produtos?linha=sorbet" className="btn btn-primary">
-                  Ver linha Sorbet
-                  <ArrowRight size={16} className="icon-arrow-right" />
-                </Link>
-              </div>
-              <div className="fluid-line-media">
-                <img
-                  src="/images/sorbet-220g-tradicional.webp"
-                  alt="Pote de Sorbet Bonafruit 220g Tradicional"
-                  loading="lazy"
-                  decoding="async"
-                />
-              </div>
-            </article>
+          <div ref={linesReveal.ref}>
+            <ProductShowcaseCarousel visible={linesReveal.visible} />
           </div>
         </div>
       </section>
