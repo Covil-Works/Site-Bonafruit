@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import {
   Building2,
   CheckCircle2,
+  ExternalLink,
   Globe2,
   Leaf,
   Mail,
@@ -15,8 +16,8 @@ import { AcaiPalmCanopy } from '../components/AcaiPalmCanopy';
 import { PageMeta } from '../components/PageMeta';
 import { useReveal } from '../hooks/useReveal';
 
-const PILLAR_DELAYS = ['0ms', '55ms', '100ms', '135ms'];
-const CERT_DELAYS = ['0ms', '45ms', '85ms', '115ms', '140ms'];
+const PILLAR_DELAYS = ['75ms', '130ms', '180ms', '225ms'];
+const CERT_DELAYS = ['80ms', '130ms', '175ms', '215ms', '250ms'];
 
 const PILLARS = [
   {
@@ -49,8 +50,10 @@ const SEGMENTS = [
 ];
 
 export function ExportPage() {
+  const introReveal = useReveal();
   const pillarsReveal = useReveal();
   const certsReveal = useReveal();
+  const repReveal = useReveal();
   const whatsappExportUrl = buildWhatsAppUrl(
     'Olá! Tenho interesse na linha de exportação da Bonafruit.'
   );
@@ -79,24 +82,32 @@ export function ExportPage() {
       </section>
 
       <section className="section">
-        <div className="container split-feature">
+        <div ref={introReveal.ref} className="container split-feature">
           <div>
-            <h2 className="section-title">
+            <h2
+              className={`section-title reveal reveal-lead ${introReveal.visible ? 'is-visible' : ''}`}
+              style={{ '--reveal-delay': '0ms' } as CSSProperties}
+            >
               Da Amazônia para o mercado internacional
             </h2>
-            <p className="section-lead" style={{ marginBottom: '1.25rem' }}>
+            <p
+              className={`section-lead reveal reveal-support ${introReveal.visible ? 'is-visible' : ''}`}
+              style={{ marginBottom: '1.25rem', '--reveal-delay': '65ms' } as CSSProperties}
+            >
               Com experiência consolidada na produção sustentável, a Bonafruit
               atende compradores internacionais com tambores de 170kg, baldes de
               18kg, embalagens de varejo e insumos em pó.
             </p>
             <ul
+              className={`reveal reveal-support ${introReveal.visible ? 'is-visible' : ''}`}
               style={{
                 listStyle: 'none',
                 padding: 0,
                 margin: 0,
                 display: 'grid',
                 gap: '0.65rem',
-              }}
+                '--reveal-delay': '120ms',
+              } as CSSProperties}
             >
               {SEGMENTS.map((seg) => (
                 <li
@@ -114,7 +125,10 @@ export function ExportPage() {
                 </li>
               ))}
             </ul>
-            <div className="hero-actions" style={{ marginTop: '1.75rem', marginBottom: 0 }}>
+            <div
+              className={`hero-actions reveal reveal-support ${introReveal.visible ? 'is-visible' : ''}`}
+              style={{ marginTop: '1.75rem', marginBottom: 0, '--reveal-delay': '175ms' } as CSSProperties}
+            >
               <a
                 href={whatsappExportUrl}
                 target="_blank"
@@ -130,7 +144,10 @@ export function ExportPage() {
             </div>
           </div>
 
-          <div className="media-frame">
+          <div
+            className={`media-frame media-frame--elevated reveal reveal-stage ${introReveal.visible ? 'is-visible' : ''}`}
+            style={{ '--reveal-delay': '95ms' } as CSSProperties}
+          >
             <img
               src="/images/exportacao-bonafruit.webp"
               alt="Logística internacional e container Bonafruit"
@@ -140,23 +157,28 @@ export function ExportPage() {
       </section>
 
       <section className="section section-muted">
-        <div className="container">
+        <div ref={pillarsReveal.ref} className="container">
           <div className="section-header">
             <div>
-              <h2 className="section-title">Por que importar com a Bonafruit?</h2>
+              <h2
+                className={`section-title reveal reveal-lead ${pillarsReveal.visible ? 'is-visible' : ''}`}
+                style={{ '--reveal-delay': '0ms' } as CSSProperties}
+              >
+                Por que importar com a Bonafruit?
+              </h2>
             </div>
           </div>
 
-          <div ref={pillarsReveal.ref} className="nutrients-grid">
+          <div className="nutrients-grid">
             {PILLARS.map((item, idx) => {
               const Icon = item.icon;
               return (
                 <article
                   key={item.title}
-                  className={`info-block reveal ${pillarsReveal.visible ? 'is-visible' : ''}`}
+                  className={`info-block info-block--interactive reveal reveal-support ${pillarsReveal.visible ? 'is-visible' : ''}`}
                   style={
                     {
-                      '--reveal-delay': PILLAR_DELAYS[idx] ?? '135ms',
+                      '--reveal-delay': PILLAR_DELAYS[idx] ?? '225ms',
                     } as CSSProperties
                   }
                 >
@@ -164,9 +186,9 @@ export function ExportPage() {
                     style={{
                       display: 'inline-flex',
                       alignItems: 'center',
-                      gap: '0.55rem',
+                      gap: '0.6rem',
                       color: 'var(--bg-acai)',
-                      marginBottom: '0.5rem',
+                      marginBottom: '0.55rem',
                     }}
                   >
                     <Icon size={20} />
@@ -180,49 +202,73 @@ export function ExportPage() {
         </div>
       </section>
 
-      <section className="section">
-        <div className="container">
+      <section id="certificacoes-exportacao" className="section">
+        <div ref={certsReveal.ref} className="container">
           <div className="section-header">
             <div>
-              <h2 className="section-title">
+              <h2
+                className={`section-title reveal reveal-lead ${certsReveal.visible ? 'is-visible' : ''}`}
+                style={{ '--reveal-delay': '0ms' } as CSSProperties}
+              >
                 Qualidade e Certificações Internacionais
               </h2>
-              <p className="section-lead">
-                Conformidade documentada para entrada nos mercados brasileiro,
+              <p
+                className={`section-lead reveal reveal-support ${certsReveal.visible ? 'is-visible' : ''}`}
+                style={{ '--reveal-delay': '60ms' } as CSSProperties}
+              >
+                Selos independentes que garantem rastreabilidade orgânica e
+                conformidade documental para entrada nos mercados brasileiro,
                 norte-americano e europeu.
               </p>
             </div>
           </div>
 
-          <div ref={certsReveal.ref} className="timeline-list">
+          <div className="export-certs-list">
             {CERTIFICATIONS.map((cert, idx) => (
-              <div
+              <a
                 key={cert.id}
-                className={`timeline-row reveal ${certsReveal.visible ? 'is-visible' : ''}`}
+                href={cert.url}
+                target="_blank"
+                rel="noreferrer"
+                className={`export-cert-row reveal reveal-support ${certsReveal.visible ? 'is-visible' : ''}`}
                 style={
                   {
-                    gridTemplateColumns: '96px 220px 1fr 160px',
-                    '--reveal-delay': CERT_DELAYS[idx] ?? '140ms',
+                    '--reveal-delay': CERT_DELAYS[idx] ?? '250ms',
                   } as CSSProperties
                 }
               >
-                <img
-                  src={cert.image}
-                  alt={cert.name}
-                  style={{ height: '54px', width: 'auto', objectFit: 'contain' }}
-                />
-                <span className="timeline-title">{cert.name}</span>
-                <p className="timeline-summary">{cert.description}</p>
-                <span className="timeline-control">{cert.scope}</span>
-              </div>
+                <div className="export-cert-seal">
+                  <img
+                    src={cert.image}
+                    alt={cert.name}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+
+                <div className="export-cert-identity">
+                  <h3>{cert.name}</h3>
+                  <span className="export-cert-region">{cert.scope}</span>
+                </div>
+
+                <p className="export-cert-desc">{cert.description}</p>
+
+                <span className="export-cert-action">
+                  Ver oficial
+                  <ExternalLink size={14} aria-hidden="true" className="export-cert-ext" />
+                </span>
+              </a>
             ))}
           </div>
         </div>
       </section>
 
       <section className="section section-muted">
-        <div className="container split-feature">
-          <div className="media-frame" style={{ backgroundColor: '#ffffff', padding: '1rem' }}>
+        <div ref={repReveal.ref} className="container split-feature">
+          <div
+            className={`media-frame media-frame--elevated reveal reveal-stage ${repReveal.visible ? 'is-visible' : ''}`}
+            style={{ backgroundColor: '#ffffff', padding: '1rem', '--reveal-delay': '60ms' } as CSSProperties}
+          >
             <img
               src="/images/goldenplan-representante.jpeg"
               alt="GoldenPlan International — Representante Comercial Oficial"
@@ -230,14 +276,25 @@ export function ExportPage() {
           </div>
 
           <div>
-            <h2 className="section-title">Representante Comercial Oficial</h2>
-            <p className="section-lead" style={{ marginBottom: '1.25rem' }}>
+            <h2
+              className={`section-title reveal reveal-lead ${repReveal.visible ? 'is-visible' : ''}`}
+              style={{ '--reveal-delay': '0ms' } as CSSProperties}
+            >
+              Representante Comercial Oficial
+            </h2>
+            <p
+              className={`section-lead reveal reveal-support ${repReveal.visible ? 'is-visible' : ''}`}
+              style={{ marginBottom: '1.25rem', '--reveal-delay': '65ms' } as CSSProperties}
+            >
               Operações comerciais nacionais e internacionais conduzidas em
               parceria com a {COMPANY.representatives.name}.
             </p>
 
             <div className="info-stack">
-              <div className="info-block">
+              <div
+                className={`info-block info-block--interactive reveal reveal-support ${repReveal.visible ? 'is-visible' : ''}`}
+                style={{ '--reveal-delay': '120ms' } as CSSProperties}
+              >
                 <h3 style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                   <Building2 size={18} color="var(--bg-acai)" />
                   Mesa Brasil
@@ -253,7 +310,10 @@ export function ExportPage() {
                 </p>
               </div>
 
-              <div className="info-block">
+              <div
+                className={`info-block info-block--interactive reveal reveal-support ${repReveal.visible ? 'is-visible' : ''}`}
+                style={{ '--reveal-delay': '175ms' } as CSSProperties}
+              >
                 <h3 style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                   <Globe2 size={18} color="var(--bg-acai)" />
                   Mesa Internacional

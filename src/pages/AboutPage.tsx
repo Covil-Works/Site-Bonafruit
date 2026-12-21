@@ -6,10 +6,11 @@ import { AcaiPalmCanopy } from '../components/AcaiPalmCanopy';
 import { PageMeta } from '../components/PageMeta';
 import { useReveal } from '../hooks/useReveal';
 
-const VALUE_DELAYS = ['0ms', '60ms', '110ms'];
-const CERT_DELAYS = ['0ms', '50ms', '95ms', '130ms', '160ms'];
+const VALUE_DELAYS = ['80ms', '145ms', '210ms'];
+const CERT_DELAYS = ['80ms', '130ms', '175ms', '215ms', '250ms'];
 
 export function AboutPage() {
+  const storyReveal = useReveal();
   const valuesReveal = useReveal();
   const certsReveal = useReveal();
   return (
@@ -36,27 +37,69 @@ export function AboutPage() {
       </section>
 
       <section className="section">
-        <div className="container split-feature">
+        <div ref={storyReveal.ref} className="container split-feature">
           <div>
-            <h2 className="section-title">Como surgimos</h2>
-            <p className="section-lead" style={{ marginBottom: '1rem' }}>
+            <h2
+              className={`section-title reveal reveal-lead ${storyReveal.visible ? 'is-visible' : ''}`}
+              style={{ '--reveal-delay': '0ms' } as CSSProperties}
+            >
+              Como surgimos
+            </h2>
+            <p
+              className={`section-lead reveal reveal-support ${storyReveal.visible ? 'is-visible' : ''}`}
+              style={{ marginBottom: '1rem', '--reveal-delay': '65ms' } as CSSProperties}
+            >
               A Bonafruit nasceu para entregar a experiência autêntica do açaí
               de forma natural, saudável e sustentável.
             </p>
-            <p style={{ color: 'var(--text-secondary)', marginBottom: '1rem' }}>
+            <p
+              className={`reveal reveal-support ${storyReveal.visible ? 'is-visible' : ''}`}
+              style={{
+                color: 'var(--text-secondary)',
+                marginBottom: '1rem',
+                '--reveal-delay': '120ms',
+              } as CSSProperties}
+            >
               Nossa jornada começou em <strong className="tabular">2005</strong>
               , com foco em agronegócio e reflorestamento sustentável. Em{' '}
               <strong className="tabular">2010</strong>, direcionamos nossa
               operação para a paixão pelo açaí e seus benefícios nutricionais.
             </p>
-            <p style={{ color: 'var(--text-secondary)' }}>
+            <p
+              className={`reveal reveal-support ${storyReveal.visible ? 'is-visible' : ''}`}
+              style={{
+                color: 'var(--text-secondary)',
+                '--reveal-delay': '170ms',
+              } as CSSProperties}
+            >
               Desde então, verticalizamos nossos esforços na plantação, colheita
               e beneficiamento do fruto em {COMPANY.cityState}, garantindo
               controle rigoroso de origem até o envase final.
             </p>
+
+            <div
+              className={`about-milestones reveal reveal-support ${storyReveal.visible ? 'is-visible' : ''}`}
+              style={{ '--reveal-delay': '220ms' } as CSSProperties}
+            >
+              <div className="about-milestone">
+                <strong className="tabular">2005</strong>
+                <span>Início no Pará</span>
+              </div>
+              <div className="about-milestone">
+                <strong className="tabular">2010</strong>
+                <span>Foco total em açaí</span>
+              </div>
+              <div className="about-milestone">
+                <strong className="tabular">100%</strong>
+                <span>Produção verticalizada</span>
+              </div>
+            </div>
           </div>
 
-          <div className="media-frame">
+          <div
+            className={`media-frame media-frame--elevated reveal reveal-stage ${storyReveal.visible ? 'is-visible' : ''}`}
+            style={{ '--reveal-delay': '95ms' } as CSSProperties}
+          >
             <img
               src="/images/fabrica-bonafruit.webp"
               alt="Estrutura industrial e linha de seleção da Bonafruit"
@@ -66,24 +109,32 @@ export function AboutPage() {
       </section>
 
       <section className="section section-muted">
-        <div className="container">
+        <div ref={valuesReveal.ref} className="container">
           <div className="section-header">
             <div>
-              <h2 className="section-title">Compromisso e Ética</h2>
-              <p className="section-lead">
+              <h2
+                className={`section-title reveal reveal-lead ${valuesReveal.visible ? 'is-visible' : ''}`}
+                style={{ '--reveal-delay': '0ms' } as CSSProperties}
+              >
+                Compromisso e Ética
+              </h2>
+              <p
+                className={`section-lead reveal reveal-support ${valuesReveal.visible ? 'is-visible' : ''}`}
+                style={{ '--reveal-delay': '60ms' } as CSSProperties}
+              >
                 Diretrizes que orientam nossa relação com a floresta, produtores
                 locais e compradores.
               </p>
             </div>
           </div>
 
-          <div ref={valuesReveal.ref} className="products-grid">
+          <div className="products-grid">
             <article
-              className={`info-block reveal ${valuesReveal.visible ? 'is-visible' : ''}`}
+              className={`info-block info-block--interactive reveal reveal-support ${valuesReveal.visible ? 'is-visible' : ''}`}
               style={{ '--reveal-delay': VALUE_DELAYS[0] } as CSSProperties}
             >
-              <div style={{ color: 'var(--bg-acai)', marginBottom: '0.75rem' }}>
-                <Target size={24} />
+              <div className="info-icon-badge">
+                <Target size={22} />
               </div>
               <h3>Missão</h3>
               <p style={{ color: 'var(--text-secondary)', marginTop: '0.5rem' }}>
@@ -94,11 +145,11 @@ export function AboutPage() {
             </article>
 
             <article
-              className={`info-block reveal ${valuesReveal.visible ? 'is-visible' : ''}`}
+              className={`info-block info-block--interactive reveal reveal-support ${valuesReveal.visible ? 'is-visible' : ''}`}
               style={{ '--reveal-delay': VALUE_DELAYS[1] } as CSSProperties}
             >
-              <div style={{ color: 'var(--bg-acai)', marginBottom: '0.75rem' }}>
-                <ShieldCheck size={24} />
+              <div className="info-icon-badge">
+                <ShieldCheck size={22} />
               </div>
               <h3>Visão</h3>
               <p style={{ color: 'var(--text-secondary)', marginTop: '0.5rem' }}>
@@ -109,11 +160,11 @@ export function AboutPage() {
             </article>
 
             <article
-              className={`info-block reveal ${valuesReveal.visible ? 'is-visible' : ''}`}
+              className={`info-block info-block--interactive reveal reveal-support ${valuesReveal.visible ? 'is-visible' : ''}`}
               style={{ '--reveal-delay': VALUE_DELAYS[2] } as CSSProperties}
             >
-              <div style={{ color: 'var(--accent-leaf)', marginBottom: '0.75rem' }}>
-                <Leaf size={24} />
+              <div className="info-icon-badge info-icon-badge--leaf">
+                <Leaf size={22} />
               </div>
               <h3>Valores</h3>
               <p style={{ color: 'var(--text-secondary)', marginTop: '0.5rem' }}>
@@ -127,11 +178,19 @@ export function AboutPage() {
       </section>
 
       <section id="certificacoes" className="section">
-        <div className="container">
+        <div ref={certsReveal.ref} className="container">
           <div className="section-header">
             <div>
-              <h2 className="section-title">Certificações obtidas</h2>
-              <p className="section-lead">
+              <h2
+                className={`section-title reveal reveal-lead ${certsReveal.visible ? 'is-visible' : ''}`}
+                style={{ '--reveal-delay': '0ms' } as CSSProperties}
+              >
+                Certificações obtidas
+              </h2>
+              <p
+                className={`section-lead reveal reveal-support ${certsReveal.visible ? 'is-visible' : ''}`}
+                style={{ '--reveal-delay': '60ms' } as CSSProperties}
+              >
                 Auditagem independente para comercialização no mercado interno e
                 exportação. Clique em cada selo para consultar a entidade
                 certificadora oficial.
@@ -139,7 +198,7 @@ export function AboutPage() {
             </div>
           </div>
 
-          <div ref={certsReveal.ref} className="certs-grid">
+          <div className="certs-grid">
             {CERTIFICATIONS.map((cert, idx) => (
               <a
                 key={cert.id}
@@ -148,7 +207,7 @@ export function AboutPage() {
                 rel="noreferrer"
                 className={`cert-item reveal reveal-support ${certsReveal.visible ? 'is-visible' : ''}`}
                 style={
-                  { '--reveal-delay': CERT_DELAYS[idx] ?? '160ms' } as CSSProperties
+                  { '--reveal-delay': CERT_DELAYS[idx] ?? '250ms' } as CSSProperties
                 }
               >
                 <img src={cert.image} alt={cert.name} />

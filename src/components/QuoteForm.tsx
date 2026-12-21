@@ -1,9 +1,6 @@
 import { useState, type FormEvent } from 'react';
-import { MessageCircle, Send } from 'lucide-react';
-import {
-  QUOTE_PRODUCT_OPTIONS,
-  buildWhatsAppUrl,
-} from '../data/bonafruit';
+import { Send } from 'lucide-react';
+import { QUOTE_PRODUCT_OPTIONS } from '../data/bonafruit';
 
 interface QuoteFormProps {
   defaultProduct?: string;
@@ -25,19 +22,15 @@ export function QuoteForm({ defaultProduct }: QuoteFormProps) {
     setSubmitted(true);
   }
 
-  const whatsappDirectUrl = buildWhatsAppUrl(
-    `Olá! Sou ${name || 'comprador(a)'}${company ? ` (${company})` : ''}. Tenho interesse em: ${product}.${notes ? ` Observações: ${notes}` : ''}`
-  );
-
   return (
     <div className="form-panel">
       <h3>Solicite sua cotação</h3>
       <p style={{ color: 'var(--text-secondary)', marginTop: '0.35rem' }}>
-        Preencha os dados comerciais para receber retorno da equipe Bonafruit ou
-        envie direto pelo WhatsApp.
+        Preencha os dados comerciais para receber retorno da equipe Bonafruit
+        por e-mail.
       </p>
 
-      <form onSubmit={handleSubmit}>
+      <form onSubmit={handleSubmit} className="quote-form-body">
         <div className="form-grid">
           <div className="form-field">
             <label htmlFor="quote-name">Seu nome</label>
@@ -120,13 +113,13 @@ export function QuoteForm({ defaultProduct }: QuoteFormProps) {
             </select>
           </div>
 
-          <div className="form-field full">
+          <div className="form-field full quote-form-notes">
             <label htmlFor="quote-notes">
               Volume estimado, cidade ou observações
             </label>
             <textarea
               id="quote-notes"
-              rows={3}
+              rows={4}
               placeholder="Ex: cotação de balde 18kg ou tambor 170kg para entrega mensal"
               value={notes}
               onChange={(e) => {
@@ -136,29 +129,11 @@ export function QuoteForm({ defaultProduct }: QuoteFormProps) {
             />
           </div>
 
-          <div
-            className="form-field full"
-            style={{
-              display: 'flex',
-              flexDirection: 'row',
-              flexWrap: 'wrap',
-              gap: '0.75rem',
-              marginTop: '0.25rem',
-            }}
-          >
+          <div className="form-field full quote-form-submit">
             <button type="submit" className="btn btn-primary">
               <Send size={17} />
               Enviar solicitação
             </button>
-            <a
-              href={whatsappDirectUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="btn btn-whatsapp"
-            >
-              <MessageCircle size={17} />
-              Enviar via WhatsApp
-            </a>
           </div>
         </div>
       </form>
@@ -167,9 +142,7 @@ export function QuoteForm({ defaultProduct }: QuoteFormProps) {
         <div className="form-success" role="status">
           <strong>Solicitação registrada no protótipo.</strong> Na versão final em
           produção, este formulário dispara o pedido diretamente para{' '}
-          <span>contato@bonafruit.com.br</span>. Se desejar
-          testar o contato imediato agora, clique em &ldquo;Enviar via
-          WhatsApp&rdquo;.
+          <span>contato@bonafruit.com.br</span>.
         </div>
       )}
     </div>
