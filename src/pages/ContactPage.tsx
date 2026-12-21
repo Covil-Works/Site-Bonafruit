@@ -7,6 +7,7 @@ import {
   Phone,
 } from 'lucide-react';
 import { COMPANY, buildWhatsAppUrl } from '../data/bonafruit';
+import { AcaiPalmCanopy } from '../components/AcaiPalmCanopy';
 import { PageMeta } from '../components/PageMeta';
 import { QuoteForm } from '../components/QuoteForm';
 
@@ -26,6 +27,7 @@ export function ContactPage() {
       />
 
       <section className="page-banner">
+        <AcaiPalmCanopy variant="banner" />
         <div className="container">
           <nav className="breadcrumb" aria-label="Breadcrumb">
             <Link to="/">Home</Link>
@@ -114,8 +116,8 @@ export function ContactPage() {
                   {COMPANY.cityState} · CEP {COMPANY.cep}
                 </p>
                 <p
-                  className="mono tabular"
-                  style={{ fontSize: '0.82rem', color: 'var(--text-muted)', marginTop: '0.35rem' }}
+                  className="tabular"
+                  style={{ fontSize: '0.85rem', color: 'var(--text-muted)', marginTop: '0.35rem' }}
                 >
                   CNPJ {COMPANY.cnpj} · CNAE {COMPANY.cnae}
                 </p>

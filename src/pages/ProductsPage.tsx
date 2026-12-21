@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { useMemo, type CSSProperties } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { ArrowRight, MessageCircle } from 'lucide-react';
 import {
@@ -6,7 +6,10 @@ import {
   type ProductCategory,
   buildWhatsAppUrl,
 } from '../data/bonafruit';
+import { AcaiPalmCanopy } from '../components/AcaiPalmCanopy';
 import { PageMeta } from '../components/PageMeta';
+
+const CARD_DELAYS = ['0ms', '40ms', '75ms', '105ms', '130ms', '150ms'];
 
 type FilterValue = 'all' | ProductCategory;
 
@@ -37,6 +40,7 @@ export function ProductsPage() {
       />
 
       <section className="page-banner">
+        <AcaiPalmCanopy variant="banner" />
         <div className="container">
           <nav className="breadcrumb" aria-label="Breadcrumb">
             <Link to="/">Home</Link>
@@ -85,8 +89,16 @@ export function ProductsPage() {
           </div>
 
           <div className="products-grid">
-            {filteredProducts.map((product) => (
-              <article key={product.id} className="product-card">
+            {filteredProducts.map((product, idx) => (
+              <article
+                key={`${activeFilter}-${product.id}`}
+                className="product-card product-card--animate"
+                style={
+                  {
+                    '--card-delay': CARD_DELAYS[idx] ?? '160ms',
+                  } as CSSProperties
+                }
+              >
                 <Link to={`/produtos/${product.slug}`} className="product-thumb">
                   <img src={product.image} alt={product.name} />
                 </Link>
@@ -104,7 +116,7 @@ export function ProductsPage() {
                       style={{ padding: '0.55rem 0.9rem', fontSize: '0.88rem' }}
                     >
                       Ver detalhes
-                      <ArrowRight size={15} />
+                      <ArrowRight size={15} className="icon-arrow-right" />
                     </Link>
                     <a
                       href={buildWhatsAppUrl(
@@ -144,7 +156,7 @@ export function ProductsPage() {
             </div>
             <Link to="/contato" className="btn btn-primary">
               Solicitar cotação industrial
-              <ArrowRight size={17} />
+              <ArrowRight size={17} className="icon-arrow-right" />
             </Link>
           </div>
         </div>

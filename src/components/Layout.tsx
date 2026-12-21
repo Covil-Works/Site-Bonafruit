@@ -1,6 +1,6 @@
 ﻿import { useState, useEffect, type ReactNode } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { Instagram, Menu, MessageCircle, X } from 'lucide-react';
+import { Menu, MessageCircle, X } from 'lucide-react';
 import { COMPANY, buildWhatsAppUrl } from '../data/bonafruit';
 import { WhatsAppWidget } from './WhatsAppWidget';
 
@@ -18,6 +18,7 @@ const NAV_ITEMS = [
 
 export function Layout({ children }: LayoutProps) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const location = useLocation();
 
   useEffect(() => {
@@ -25,13 +26,20 @@ export function Layout({ children }: LayoutProps) {
     window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
   }, [location.pathname]);
 
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 12);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
   const whatsappGeneralUrl = buildWhatsAppUrl(
     'Olá! Gostaria de solicitar uma cotação dos produtos Bonafruit.'
   );
 
   return (
     <div className="app-shell">
-      <header className="site-header">
+      <header className={scrolled ? 'site-header is-scrolled' : 'site-header'}>
         <div className="container header-inner">
           <Link to="/" className="brand-link" aria-label="Bonafruit — Página inicial">
             <img src="/images/logo-bonafruit.webp" alt="Logo Bonafruit" />
@@ -57,16 +65,6 @@ export function Layout({ children }: LayoutProps) {
           </nav>
 
           <div className="header-actions">
-            <a
-              href={COMPANY.instagramUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="icon-link"
-              aria-label="Instagram oficial da Bonafruit"
-              title={COMPANY.instagramHandle}
-            >
-              <Instagram size={18} />
-            </a>
             <Link to="/contato" className="btn btn-primary">
               Solicitar cotação
             </Link>
@@ -82,43 +80,50 @@ export function Layout({ children }: LayoutProps) {
           </div>
         </div>
 
-        <div className={menuOpen ? 'mobile-drawer open' : 'mobile-drawer'}>
-          <nav className="mobile-nav-list" aria-label="Menu mobile">
-            {NAV_ITEMS.map((item) => (
-              <NavLink
-                key={item.to}
-                to={item.to}
-                end={item.to === '/'}
-                className={({ isActive }) =>
-                  isActive ? 'mobile-nav-link active' : 'mobile-nav-link'
-                }
+        <div className={menuOpen ? 'mobile-drawer open' : 'mobile-drawer'} aria-hidden={!menuOpen}>
+          <div className="mobile-drawer-inner">
+            <nav className="mobile-nav-list" aria-label="Menu mobile">
+              {NAV_ITEMS.map((item) => (
+                <NavLink
+                  key={item.to}
+                  to={item.to}
+                  end={item.to === '/'}
+                  tabIndex={menuOpen ? 0 : -1}
+                  className={({ isActive }) =>
+                    isActive ? 'mobile-nav-link active' : 'mobile-nav-link'
+                  }
+                >
+                  {item.label}
+                </NavLink>
+              ))}
+              <a
+                href={COMPANY.instagramUrl}
+                target="_blank"
+                rel="noreferrer"
+                tabIndex={menuOpen ? 0 : -1}
+                className="mobile-nav-link"
               >
-                {item.label}
-              </NavLink>
-            ))}
-            <a
-              href={COMPANY.instagramUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="mobile-nav-link"
-            >
-              Instagram ({COMPANY.instagramHandle})
-            </a>
-            <a
-              href={whatsappGeneralUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="btn btn-whatsapp"
-              style={{ marginTop: '0.5rem' }}
-            >
-              <MessageCircle size={18} />
-              Falar no WhatsApp
-            </a>
-          </nav>
+                Instagram ({COMPANY.instagramHandle})
+              </a>
+              <a
+                href={whatsappGeneralUrl}
+                target="_blank"
+                rel="noreferrer"
+                tabIndex={menuOpen ? 0 : -1}
+                className="btn btn-whatsapp"
+                style={{ marginTop: '0.5rem' }}
+              >
+                <MessageCircle size={18} />
+                Falar no WhatsApp
+              </a>
+            </nav>
+          </div>
         </div>
       </header>
 
-      <main>{children}</main>
+      <main key={location.pathname} className="page-enter">
+        {children}
+      </main>
 
       <footer className="site-footer">
         <div className="container">
@@ -142,7 +147,7 @@ export function Layout({ children }: LayoutProps) {
               <p style={{ fontSize: '0.9rem', color: '#D8C7E5' }}>
                 {COMPANY.fullAddress}
                 <br />
-                <span className="mono tabular" style={{ fontSize: '0.82rem' }}>
+                <span className="tabular" style={{ fontSize: '0.85rem' }}>
                   CNAE {COMPANY.cnae} · CNPJ {COMPANY.cnpj}
                 </span>
               </p>

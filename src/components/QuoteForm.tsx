@@ -167,7 +167,7 @@ export function QuoteForm({ defaultProduct }: QuoteFormProps) {
         <div className="form-success" role="status">
           <strong>Solicitação registrada no protótipo.</strong> Na versão final em
           produção, este formulário dispara o pedido diretamente para{' '}
-          <span className="mono">contato@bonafruit.com.br</span>. Se desejar
+          <span>contato@bonafruit.com.br</span>. Se desejar
           testar o contato imediato agora, clique em &ldquo;Enviar via
           WhatsApp&rdquo;.
         </div>

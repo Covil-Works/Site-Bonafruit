@@ -1,4 +1,5 @@
-﻿import { Link } from 'react-router-dom';
+﻿import { type CSSProperties } from 'react';
+import { Link } from 'react-router-dom';
 import {
   Building2,
   CheckCircle2,
@@ -10,7 +11,12 @@ import {
   Ship,
 } from 'lucide-react';
 import { CERTIFICATIONS, COMPANY, buildWhatsAppUrl } from '../data/bonafruit';
+import { AcaiPalmCanopy } from '../components/AcaiPalmCanopy';
 import { PageMeta } from '../components/PageMeta';
+import { useReveal } from '../hooks/useReveal';
+
+const PILLAR_DELAYS = ['0ms', '55ms', '100ms', '135ms'];
+const CERT_DELAYS = ['0ms', '45ms', '85ms', '115ms', '140ms'];
 
 const PILLARS = [
   {
@@ -43,6 +49,8 @@ const SEGMENTS = [
 ];
 
 export function ExportPage() {
+  const pillarsReveal = useReveal();
+  const certsReveal = useReveal();
   const whatsappExportUrl = buildWhatsAppUrl(
     'Olá! Tenho interesse na linha de exportação da Bonafruit.'
   );
@@ -55,6 +63,7 @@ export function ExportPage() {
       />
 
       <section className="page-banner">
+        <AcaiPalmCanopy variant="banner" />
         <div className="container">
           <nav className="breadcrumb" aria-label="Breadcrumb">
             <Link to="/">Home</Link>
@@ -138,11 +147,19 @@ export function ExportPage() {
             </div>
           </div>
 
-          <div className="nutrients-grid">
-            {PILLARS.map((item) => {
+          <div ref={pillarsReveal.ref} className="nutrients-grid">
+            {PILLARS.map((item, idx) => {
               const Icon = item.icon;
               return (
-                <article key={item.title} className="info-block">
+                <article
+                  key={item.title}
+                  className={`info-block reveal ${pillarsReveal.visible ? 'is-visible' : ''}`}
+                  style={
+                    {
+                      '--reveal-delay': PILLAR_DELAYS[idx] ?? '135ms',
+                    } as CSSProperties
+                  }
+                >
                   <div
                     style={{
                       display: 'inline-flex',
@@ -177,12 +194,17 @@ export function ExportPage() {
             </div>
           </div>
 
-          <div className="timeline-list">
-            {CERTIFICATIONS.map((cert) => (
+          <div ref={certsReveal.ref} className="timeline-list">
+            {CERTIFICATIONS.map((cert, idx) => (
               <div
                 key={cert.id}
-                className="timeline-row"
-                style={{ gridTemplateColumns: '96px 220px 1fr 160px' }}
+                className={`timeline-row reveal ${certsReveal.visible ? 'is-visible' : ''}`}
+                style={
+                  {
+                    gridTemplateColumns: '96px 220px 1fr 160px',
+                    '--reveal-delay': CERT_DELAYS[idx] ?? '140ms',
+                  } as CSSProperties
+                }
               >
                 <img
                   src={cert.image}

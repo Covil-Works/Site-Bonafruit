@@ -1,11 +1,16 @@
 :root {
-  /* Core Palette — Amazonian Export Dossier */
+  /* Core Palette — Amazonian Editorial Feature */
+  --paper: #faf7f2;
+  --ink: #1a1122;
+  --mark: #266b2b;
   --bg-page: #faf7f2;
   --bg-surface: #ffffff;
   --bg-surface-muted: #f2ece2;
+  --bg-acai-tint: #f4edf9;
   --bg-acai-deep: #240b33;
   --bg-acai: #36134b;
   --bg-acai-soft: #4c1d69;
+  --bg-acai-glow: rgba(104, 43, 140, 0.16);
 
   --text-primary: #1a1122;
   --text-secondary: #4e4259;
@@ -17,17 +22,17 @@
   --accent-leaf-hover: #1d5522;
   --accent-gold: #d9a404;
   --accent-gold-soft: #fff6d6;
-  --accent-whatsapp: #188642;
-  --accent-whatsapp-hover: #126b34;
+  --accent-whatsapp: #25d366;
+  --accent-whatsapp-hover: #1fbd5b;
 
   --border-subtle: #e3d9ca;
   --border-strong: #c8b8d4;
   --border-on-dark: rgba(250, 247, 242, 0.16);
 
-  /* Typography */
-  --font-display: 'Bricolage Grotesque', system-ui, -apple-system, sans-serif;
-  --font-sans: 'Work Sans', system-ui, -apple-system, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  /* Typography — Expressive Syne Display + Plus Jakarta Sans */
+  --font-display: 'Syne', system-ui, -apple-system, sans-serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
 
   /* Spacing & Layout */
   --container-max: 1200px;
@@ -41,7 +46,9 @@
   --shadow-soft: 0 12px 32px -8px rgba(36, 11, 51, 0.1);
   --shadow-float: 0 14px 28px -6px rgba(24, 134, 66, 0.35);
 
-  /* Light transitions */
-  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-  --duration-fast: 180ms;
+  /* Motion tokens — Emil Kowalski strong ease-out family */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --duration-fast: 160ms;
+  --duration-ui: 220ms;
 }

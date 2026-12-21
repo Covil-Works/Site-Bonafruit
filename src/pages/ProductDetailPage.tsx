@@ -1,10 +1,16 @@
+import { type CSSProperties } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, MessageCircle, Send } from 'lucide-react';
 import { PRODUCTS, buildWhatsAppUrl } from '../data/bonafruit';
+import { AcaiPalmCanopy } from '../components/AcaiPalmCanopy';
 import { PageMeta } from '../components/PageMeta';
+import { useReveal } from '../hooks/useReveal';
+
+const RELATED_DELAYS = ['0ms', '55ms', '100ms'];
 
 export function ProductDetailPage() {
   const { slug } = useParams<{ slug: string }>();
+  const relatedReveal = useReveal();
   const product = PRODUCTS.find((p) => p.slug === slug);
 
   if (!product) {
@@ -20,7 +26,7 @@ export function ProductDetailPage() {
             className="btn btn-primary"
             style={{ marginTop: '1.5rem' }}
           >
-            <ArrowLeft size={17} />
+            <ArrowLeft size={17} className="icon-arrow-left" />
             Voltar ao catálogo
           </Link>
         </div>
@@ -44,6 +50,7 @@ export function ProductDetailPage() {
       />
 
       <section className="page-banner">
+        <AcaiPalmCanopy variant="banner" />
         <div className="container">
           <nav className="breadcrumb" aria-label="Breadcrumb">
             <Link to="/">Home</Link>
@@ -125,7 +132,7 @@ export function ProductDetailPage() {
                 Solicitar proposta por e-mail
               </Link>
               <Link to="/produtos" className="btn btn-outline">
-                <ArrowLeft size={17} />
+                <ArrowLeft size={17} className="icon-arrow-left" />
                 Voltar ao catálogo
               </Link>
             </div>
@@ -142,9 +149,17 @@ export function ProductDetailPage() {
               </div>
             </div>
 
-            <div className="products-grid">
-              {related.map((item) => (
-                <article key={item.id} className="product-card">
+            <div ref={relatedReveal.ref} className="products-grid">
+              {related.map((item, idx) => (
+                <article
+                  key={item.id}
+                  className={`product-card reveal ${relatedReveal.visible ? 'is-visible' : ''}`}
+                  style={
+                    {
+                      '--reveal-delay': RELATED_DELAYS[idx] ?? '100ms',
+                    } as CSSProperties
+                  }
+                >
                   <Link
                     to={`/produtos/${item.slug}`}
                     className="product-thumb"

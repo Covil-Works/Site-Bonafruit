@@ -1,13 +1,23 @@
-﻿import { Link } from 'react-router-dom';
+﻿import { type CSSProperties } from 'react';
+import { Link } from 'react-router-dom';
 import { ArrowRight, Leaf, ShieldCheck, Target } from 'lucide-react';
 import {
   CERTIFICATIONS,
   COMPANY,
   PRODUCTION_STEPS,
 } from '../data/bonafruit';
+import { AcaiPalmCanopy } from '../components/AcaiPalmCanopy';
 import { PageMeta } from '../components/PageMeta';
+import { useReveal } from '../hooks/useReveal';
+
+const VALUE_DELAYS = ['0ms', '60ms', '110ms'];
+const STEP_DELAYS = ['0ms', '50ms', '90ms', '125ms', '155ms', '180ms'];
+const CERT_DELAYS = ['0ms', '45ms', '85ms', '115ms', '140ms'];
 
 export function AboutPage() {
+  const valuesReveal = useReveal();
+  const stepsReveal = useReveal();
+  const certsReveal = useReveal();
   return (
     <>
       <PageMeta
@@ -16,6 +26,7 @@ export function AboutPage() {
       />
 
       <section className="page-banner">
+        <AcaiPalmCanopy variant="banner" />
         <div className="container">
           <nav className="breadcrumb" aria-label="Breadcrumb">
             <Link to="/">Home</Link>
@@ -72,8 +83,11 @@ export function AboutPage() {
             </div>
           </div>
 
-          <div className="products-grid">
-            <article className="info-block">
+          <div ref={valuesReveal.ref} className="products-grid">
+            <article
+              className={`info-block reveal ${valuesReveal.visible ? 'is-visible' : ''}`}
+              style={{ '--reveal-delay': VALUE_DELAYS[0] } as CSSProperties}
+            >
               <div style={{ color: 'var(--bg-acai)', marginBottom: '0.75rem' }}>
                 <Target size={24} />
               </div>
@@ -85,7 +99,10 @@ export function AboutPage() {
               </p>
             </article>
 
-            <article className="info-block">
+            <article
+              className={`info-block reveal ${valuesReveal.visible ? 'is-visible' : ''}`}
+              style={{ '--reveal-delay': VALUE_DELAYS[1] } as CSSProperties}
+            >
               <div style={{ color: 'var(--bg-acai)', marginBottom: '0.75rem' }}>
                 <ShieldCheck size={24} />
               </div>
@@ -97,7 +114,10 @@ export function AboutPage() {
               </p>
             </article>
 
-            <article className="info-block">
+            <article
+              className={`info-block reveal ${valuesReveal.visible ? 'is-visible' : ''}`}
+              style={{ '--reveal-delay': VALUE_DELAYS[2] } as CSSProperties}
+            >
               <div style={{ color: 'var(--accent-leaf)', marginBottom: '0.75rem' }}>
                 <Leaf size={24} />
               </div>
@@ -124,14 +144,19 @@ export function AboutPage() {
             </div>
             <Link to="/produtos" className="btn btn-primary">
               Ver catálogo resultante
-              <ArrowRight size={17} />
+              <ArrowRight size={17} className="icon-arrow-right" />
             </Link>
           </div>
 
-          <div className="timeline-list">
-            {PRODUCTION_STEPS.map((item) => (
-              <div key={item.step} className="timeline-row">
-                <span className="timeline-step tabular">{item.step}</span>
+          <div ref={stepsReveal.ref} className="timeline-list">
+            {PRODUCTION_STEPS.map((item, idx) => (
+              <div
+                key={item.step}
+                className={`timeline-row reveal ${stepsReveal.visible ? 'is-visible' : ''}`}
+                style={
+                  { '--reveal-delay': STEP_DELAYS[idx] ?? '180ms' } as CSSProperties
+                }
+              >
                 <span className="timeline-title">{item.title}</span>
                 <p className="timeline-summary">{item.summary}</p>
                 <span className="timeline-control">{item.controlPoint}</span>
@@ -153,9 +178,15 @@ export function AboutPage() {
             </div>
           </div>
 
-          <div className="certs-grid">
-            {CERTIFICATIONS.map((cert) => (
-              <div key={cert.id} className="cert-item">
+          <div ref={certsReveal.ref} className="certs-grid">
+            {CERTIFICATIONS.map((cert, idx) => (
+              <div
+                key={cert.id}
+                className={`cert-item reveal ${certsReveal.visible ? 'is-visible' : ''}`}
+                style={
+                  { '--reveal-delay': CERT_DELAYS[idx] ?? '140ms' } as CSSProperties
+                }
+              >
                 <img src={cert.image} alt={cert.name} />
                 <div>
                   <div className="cert-name">{cert.name}</div>

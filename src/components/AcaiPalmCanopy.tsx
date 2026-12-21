@@ -114,11 +114,15 @@ const FROND_SPECS: FrondSpec[] = [
   },
 ];
 
+interface AcaiPalmCanopyProps {
+  variant?: 'hero' | 'banner';
+}
+
 /**
- * Crisp botanical açaí palm fronds for the deep purple Hero.
+ * Crisp botanical açaí palm fronds for the deep purple Hero & page banners.
  * Combines subtle idle breeze sway with scroll-reactive parallax/tilt.
  */
-export function AcaiPalmCanopy() {
+export function AcaiPalmCanopy({ variant = 'hero' }: AcaiPalmCanopyProps) {
   const canopyRef = useRef<HTMLDivElement>(null);
 
   const layers = useMemo(() => {
@@ -205,7 +209,11 @@ export function AcaiPalmCanopy() {
   }, []);
 
   return (
-    <div ref={canopyRef} className="palm-canopy" aria-hidden="true">
+    <div
+      ref={canopyRef}
+      className={variant === 'banner' ? 'palm-canopy palm-canopy--banner' : 'palm-canopy'}
+      aria-hidden="true"
+    >
       <div className="palm-scroll-far">
         <svg
           className="palm-layer palm-layer-far"
