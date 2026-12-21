@@ -9,7 +9,7 @@ import { ArrowRight, ChevronDown } from 'lucide-react';
 import { PRODUCTION_STEPS } from '../data/bonafruit';
 import { useReveal } from '../hooks/useReveal';
 
-const STEP_DELAYS = ['0ms', '50ms', '90ms', '125ms', '155ms', '180ms'];
+const STEP_DELAYS = ['90ms', '150ms', '200ms', '240ms', '275ms', '305ms'];
 
 function StepVectorArt({ stepIndex }: { stepIndex: number }) {
   switch (stepIndex) {
@@ -309,27 +309,34 @@ export function ProcessShowcase() {
 
   return (
     <section className="section section-fluid-tint">
-      <div className="container">
+      <div ref={reveal.ref} className="container">
         <div className="section-header">
           <div>
-            <h2 className="section-title">
+            <h2
+              className={`section-title reveal reveal-lead ${reveal.visible ? 'is-visible' : ''}`}
+              style={{ '--reveal-delay': '0ms' } as CSSProperties}
+            >
               Da colheita ao envase em seis etapas
             </h2>
-            <p className="section-lead">
+            <p
+              className={`section-lead reveal reveal-support ${reveal.visible ? 'is-visible' : ''}`}
+              style={{ '--reveal-delay': '65ms' } as CSSProperties}
+            >
               Clique ou passe o cursor sobre cada fase para ver como mantemos o
               padrão industrial e orgânico do pomar à expedição.
             </p>
           </div>
-          <Link to="/sobre-nos" className="btn btn-outline">
+          <Link
+            to="/sobre-nos"
+            className={`btn btn-outline reveal reveal-support ${reveal.visible ? 'is-visible' : ''}`}
+            style={{ '--reveal-delay': '115ms' } as CSSProperties}
+          >
             Conhecer nossa fábrica
             <ArrowRight size={17} className="icon-arrow-right" />
           </Link>
         </div>
 
-        <div
-          ref={reveal.ref}
-          className={`process-stage-grid reveal ${reveal.visible ? 'is-visible' : ''}`}
-        >
+        <div className="process-stage-grid">
           <div className="process-steps-list" role="tablist" aria-label="Etapas de produção">
             {PRODUCTION_STEPS.map((item, idx) => {
               const isActive = idx === activeIndex;
@@ -342,8 +349,8 @@ export function ProcessShowcase() {
                   type="button"
                   role="tab"
                   aria-selected={isActive}
-                  className={`process-step-btn ${isActive ? 'is-active' : ''}`}
-                  style={{ '--reveal-delay': STEP_DELAYS[idx] ?? '180ms' } as CSSProperties}
+                  className={`process-step-btn reveal reveal-support ${reveal.visible ? 'is-visible' : ''} ${isActive ? 'is-active' : ''}`}
+                  style={{ '--reveal-delay': STEP_DELAYS[idx] ?? '305ms' } as CSSProperties}
                   onClick={() => handleSelect(idx)}
                   onMouseEnter={() => handleHover(idx)}
                 >
@@ -377,7 +384,11 @@ export function ProcessShowcase() {
             })}
           </div>
 
-          <div className="process-visual-panel" role="tabpanel">
+          <div
+            className={`process-visual-panel reveal reveal-stage ${reveal.visible ? 'is-visible' : ''}`}
+            style={{ '--reveal-delay': '130ms' } as CSSProperties}
+            role="tabpanel"
+          >
             <div key={activeStep.step} className="process-visual-inner">
               <StepVectorArt stepIndex={activeIndex} />
               <div className="process-visual-caption">

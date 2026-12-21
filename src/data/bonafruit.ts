@@ -283,6 +283,7 @@ export interface Certification {
   scope: string;
   description: string;
   image: string;
+  url: string;
 }
 
 export const CERTIFICATIONS: Certification[] = [
@@ -293,6 +294,7 @@ export const CERTIFICATIONS: Certification[] = [
     description:
       'Certificação oficial que atesta cultivo e processamento livres de agrotóxicos e químicos sintéticos.',
     image: '/images/cert-organico-brasil.webp',
+    url: 'https://www.gov.br/agricultura/pt-br/assuntos/sustentabilidade/organicos',
   },
   {
     id: 'ibd',
@@ -301,6 +303,7 @@ export const CERTIFICATIONS: Certification[] = [
     description:
       'Inspeção independente de rastreabilidade agrícola, manejo sustentável e boas práticas na Amazônia.',
     image: '/images/cert-ibd.webp',
+    url: 'https://www.ibd.com.br/',
   },
   {
     id: 'usda-organic',
@@ -309,6 +312,7 @@ export const CERTIFICATIONS: Certification[] = [
     description:
       'Conformidade com o padrão orgânico do Departamento de Agricultura dos Estados Unidos.',
     image: '/images/cert-usda-organic.webp',
+    url: 'https://www.ams.usda.gov/services/organic-certification',
   },
   {
     id: 'fda',
@@ -317,6 +321,7 @@ export const CERTIFICATIONS: Certification[] = [
     description:
       'Atendimento aos requisitos regulatórios da U.S. Food & Drug Administration para exportação e distribuição.',
     image: '/images/cert-fda.webp',
+    url: 'https://www.fda.gov/food',
   },
   {
     id: 'eu-organic',
@@ -325,6 +330,7 @@ export const CERTIFICATIONS: Certification[] = [
     description:
       'Conformidade com as exigências sanitárias e orgânicas do mercado europeu para produtos naturais.',
     image: '/images/cert-eu-organic.webp',
+    url: 'https://agriculture.ec.europa.eu/farming/organic-farming/organic-logo_en',
   },
 ];
 

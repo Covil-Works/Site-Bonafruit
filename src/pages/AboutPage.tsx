@@ -1,22 +1,16 @@
 ﻿import { type CSSProperties } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Leaf, ShieldCheck, Target } from 'lucide-react';
-import {
-  CERTIFICATIONS,
-  COMPANY,
-  PRODUCTION_STEPS,
-} from '../data/bonafruit';
+import { ExternalLink, Leaf, ShieldCheck, Target } from 'lucide-react';
+import { CERTIFICATIONS, COMPANY } from '../data/bonafruit';
 import { AcaiPalmCanopy } from '../components/AcaiPalmCanopy';
 import { PageMeta } from '../components/PageMeta';
 import { useReveal } from '../hooks/useReveal';
 
 const VALUE_DELAYS = ['0ms', '60ms', '110ms'];
-const STEP_DELAYS = ['0ms', '50ms', '90ms', '125ms', '155ms', '180ms'];
-const CERT_DELAYS = ['0ms', '45ms', '85ms', '115ms', '140ms'];
+const CERT_DELAYS = ['0ms', '50ms', '95ms', '130ms', '160ms'];
 
 export function AboutPage() {
   const valuesReveal = useReveal();
-  const stepsReveal = useReveal();
   const certsReveal = useReveal();
   return (
     <>
@@ -132,59 +126,29 @@ export function AboutPage() {
         </div>
       </section>
 
-      <section className="section">
-        <div className="container">
-          <div className="section-header">
-            <div>
-              <h2 className="section-title">Processo de Fabricação</h2>
-              <p className="section-lead">
-                Cada lote passa por seis etapas padronizadas para garantir
-                segurança microbiológica e preservar sabor e nutrientes.
-              </p>
-            </div>
-            <Link to="/produtos" className="btn btn-primary">
-              Ver catálogo resultante
-              <ArrowRight size={17} className="icon-arrow-right" />
-            </Link>
-          </div>
-
-          <div ref={stepsReveal.ref} className="timeline-list">
-            {PRODUCTION_STEPS.map((item, idx) => (
-              <div
-                key={item.step}
-                className={`timeline-row reveal ${stepsReveal.visible ? 'is-visible' : ''}`}
-                style={
-                  { '--reveal-delay': STEP_DELAYS[idx] ?? '180ms' } as CSSProperties
-                }
-              >
-                <span className="timeline-title">{item.title}</span>
-                <p className="timeline-summary">{item.summary}</p>
-                <span className="timeline-control">{item.controlPoint}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="section section-muted">
+      <section id="certificacoes" className="section">
         <div className="container">
           <div className="section-header">
             <div>
               <h2 className="section-title">Certificações obtidas</h2>
               <p className="section-lead">
                 Auditagem independente para comercialização no mercado interno e
-                exportação.
+                exportação. Clique em cada selo para consultar a entidade
+                certificadora oficial.
               </p>
             </div>
           </div>
 
           <div ref={certsReveal.ref} className="certs-grid">
             {CERTIFICATIONS.map((cert, idx) => (
-              <div
+              <a
                 key={cert.id}
-                className={`cert-item reveal ${certsReveal.visible ? 'is-visible' : ''}`}
+                href={cert.url}
+                target="_blank"
+                rel="noreferrer"
+                className={`cert-item reveal reveal-support ${certsReveal.visible ? 'is-visible' : ''}`}
                 style={
-                  { '--reveal-delay': CERT_DELAYS[idx] ?? '140ms' } as CSSProperties
+                  { '--reveal-delay': CERT_DELAYS[idx] ?? '160ms' } as CSSProperties
                 }
               >
                 <img src={cert.image} alt={cert.name} />
@@ -192,7 +156,11 @@ export function AboutPage() {
                   <div className="cert-name">{cert.name}</div>
                   <div className="cert-scope">{cert.scope}</div>
                 </div>
-              </div>
+                <span className="cert-link-hint">
+                  Ver oficial
+                  <ExternalLink size={13} aria-hidden="true" />
+                </span>
+              </a>
             ))}
           </div>
         </div>

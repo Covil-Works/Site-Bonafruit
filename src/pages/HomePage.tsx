@@ -13,12 +13,13 @@ import {
   buildWhatsAppUrl,
 } from '../data/bonafruit';
 import { AcaiPalmCanopy } from '../components/AcaiPalmCanopy';
-import { FluidWaveDivider, HeroFluidBackdrop } from '../components/FluidVectors';
+import { FluidWaveDivider } from '../components/FluidVectors';
 import { ProcessShowcase } from '../components/ProcessShowcase';
 import { PageMeta } from '../components/PageMeta';
 import { useReveal } from '../hooks/useReveal';
 
-const NUTRIENT_DELAYS = ['0ms', '55ms', '100ms', '140ms'];
+const NUTRIENT_DELAYS = ['155ms', '210ms', '255ms', '290ms'];
+const HERO_CERT_DELAYS = ['210ms', '255ms', '290ms', '320ms', '345ms'];
 
 interface FeaturedProductSlide {
   slug: string;
@@ -141,7 +142,8 @@ function ProductShowcaseCarousel({ visible }: { visible: boolean }) {
 
   return (
     <div
-      className={`product-carousel reveal ${visible ? 'is-visible' : ''}`}
+      className={`product-carousel reveal reveal-stage ${visible ? 'is-visible' : ''}`}
+      style={{ '--reveal-delay': '170ms' } as CSSProperties}
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)}
@@ -288,19 +290,27 @@ export function HomePage({ variant = 'default' }: HomePageProps) {
               </div>
               <div className="hero-certs-marquee">
                 <div className="hero-certs-logos">
-                  {CERTIFICATIONS.map((cert) => (
-                    <div key={cert.id} className="hero-cert-pill" title={cert.name}>
+                  {CERTIFICATIONS.map((cert, idx) => (
+                    <Link
+                      key={cert.id}
+                      to="/sobre-nos#certificacoes"
+                      className="hero-cert-pill"
+                      title={`${cert.name} — ver certificações`}
+                      style={{ '--cert-delay': HERO_CERT_DELAYS[idx] ?? '345ms' } as CSSProperties}
+                    >
                       <img src={cert.image} alt={cert.name} decoding="async" />
-                    </div>
+                    </Link>
                   ))}
                   {CERTIFICATIONS.map((cert) => (
-                    <div
+                    <Link
                       key={`${cert.id}-clone`}
+                      to="/sobre-nos#certificacoes"
                       className="hero-cert-pill hero-cert-pill--clone"
                       aria-hidden="true"
+                      tabIndex={-1}
                     >
                       <img src={cert.image} alt="" decoding="async" />
-                    </div>
+                    </Link>
                   ))}
                 </div>
               </div>
@@ -308,7 +318,6 @@ export function HomePage({ variant = 'default' }: HomePageProps) {
           </div>
 
           <div className="fluid-hero-visual">
-            <HeroFluidBackdrop />
             <img
               src="/images/linha-produtos.webp"
               alt="Linha completa de embalagens Bonafruit: polpas e sorbets de açaí"
@@ -330,24 +339,34 @@ export function HomePage({ variant = 'default' }: HomePageProps) {
         className="section"
         style={{ backgroundColor: isPurple ? '#1A4D20' : '#FFFFFF' }}
       >
-        <div className="container">
+        <div ref={linesReveal.ref} className="container">
           <div className="section-header">
             <div>
-              <h2 className="section-title">Conheça nossas linhas de produtos</h2>
-              <p className="section-lead">
+              <h2
+                className={`section-title reveal reveal-lead ${linesReveal.visible ? 'is-visible' : ''}`}
+                style={{ '--reveal-delay': '0ms' } as CSSProperties}
+              >
+                Conheça nossas linhas de produtos
+              </h2>
+              <p
+                className={`section-lead reveal reveal-support ${linesReveal.visible ? 'is-visible' : ''}`}
+                style={{ '--reveal-delay': '70ms' } as CSSProperties}
+              >
                 Formatos que vão do varejo em potes de 220g e sachês de 100g ao
                 fornecimento industrial em tambores de 170kg.
               </p>
             </div>
-            <Link to="/produtos" className="btn btn-outline">
+            <Link
+              to="/produtos"
+              className={`btn btn-outline reveal reveal-support ${linesReveal.visible ? 'is-visible' : ''}`}
+              style={{ '--reveal-delay': '125ms' } as CSSProperties}
+            >
               Ver todos os 9 produtos
               <ArrowRight size={17} className="icon-arrow-right" />
             </Link>
           </div>
 
-          <div ref={linesReveal.ref}>
-            <ProductShowcaseCarousel visible={linesReveal.visible} />
-          </div>
+          <ProductShowcaseCarousel visible={linesReveal.visible} />
         </div>
       </section>
 
@@ -369,7 +388,7 @@ export function HomePage({ variant = 'default' }: HomePageProps) {
         />
         <div ref={nutrientsReveal.ref} className="container split-feature">
           <div
-            className={`bowl-showcase reveal ${nutrientsReveal.visible ? 'is-visible' : ''}`}
+            className={`bowl-showcase reveal reveal-stage ${nutrientsReveal.visible ? 'is-visible' : ''}`}
             style={{ '--reveal-delay': '0ms' } as CSSProperties}
           >
             <img
@@ -381,8 +400,16 @@ export function HomePage({ variant = 'default' }: HomePageProps) {
           </div>
 
           <div>
-            <h2 className="section-title">Benefícios e nutrientes do açaí</h2>
-            <p className="section-lead">
+            <h2
+              className={`section-title reveal reveal-lead ${nutrientsReveal.visible ? 'is-visible' : ''}`}
+              style={{ '--reveal-delay': '50ms' } as CSSProperties}
+            >
+              Benefícios e nutrientes do açaí
+            </h2>
+            <p
+              className={`section-lead reveal reveal-support ${nutrientsReveal.visible ? 'is-visible' : ''}`}
+              style={{ '--reveal-delay': '110ms' } as CSSProperties}
+            >
               Superfruta amazônica reconhecida pelo alto poder antioxidante e
               perfil nutricional preservado pela pasteurização térmica rápida.
             </p>
@@ -390,10 +417,10 @@ export function HomePage({ variant = 'default' }: HomePageProps) {
               {NUTRIENTS.map((nut, idx) => (
                 <div
                   key={nut.title}
-                  className={`nutrient-box nutrient-box--interactive reveal ${nutrientsReveal.visible ? 'is-visible' : ''}`}
+                  className={`nutrient-box nutrient-box--interactive reveal reveal-support ${nutrientsReveal.visible ? 'is-visible' : ''}`}
                   style={
                     {
-                      '--reveal-delay': NUTRIENT_DELAYS[idx] ?? '140ms',
+                      '--reveal-delay': NUTRIENT_DELAYS[idx] ?? '290ms',
                     } as CSSProperties
                   }
                 >
@@ -415,19 +442,25 @@ export function HomePage({ variant = 'default' }: HomePageProps) {
       {/* 5. Exportação global */}
       <section className={isPurple ? 'section home-v2-export' : 'section'}>
         <div ref={exportReveal.ref} className="container split-feature">
-          <div
-            className={`reveal ${exportReveal.visible ? 'is-visible' : ''}`}
-            style={{ '--reveal-delay': '0ms' } as CSSProperties}
-          >
-            <h2 className="section-title">
+          <div>
+            <h2
+              className={`section-title reveal reveal-lead ${exportReveal.visible ? 'is-visible' : ''}`}
+              style={{ '--reveal-delay': '0ms' } as CSSProperties}
+            >
               Da Amazônia para mercados globais
             </h2>
-            <p className="section-lead">
+            <p
+              className={`section-lead reveal reveal-support ${exportReveal.visible ? 'is-visible' : ''}`}
+              style={{ '--reveal-delay': '70ms' } as CSSProperties}
+            >
               Atendemos distribuidores, redes de supermercados e indústrias com
               logística dedicada e representação comercial internacional oficial
               pela {COMPANY.representatives.name}.
             </p>
-            <div className="fluid-hero-actions" style={{ marginTop: '1.75rem', marginBottom: 0 }}>
+            <div
+              className={`fluid-hero-actions reveal reveal-support ${exportReveal.visible ? 'is-visible' : ''}`}
+              style={{ marginTop: '1.75rem', marginBottom: 0, '--reveal-delay': '125ms' } as CSSProperties}
+            >
               <Link to="/exportacao" className="btn btn-primary">
                 <Globe2 size={18} />
                 Ver estrutura de exportação
@@ -445,8 +478,8 @@ export function HomePage({ variant = 'default' }: HomePageProps) {
           </div>
 
           <div
-            className={`fluid-export-frame reveal ${exportReveal.visible ? 'is-visible' : ''}`}
-            style={{ '--reveal-delay': '80ms' } as CSSProperties}
+            className={`fluid-export-frame reveal reveal-stage ${exportReveal.visible ? 'is-visible' : ''}`}
+            style={{ '--reveal-delay': '90ms' } as CSSProperties}
           >
             <img
               src="/images/exportacao-bonafruit.webp"

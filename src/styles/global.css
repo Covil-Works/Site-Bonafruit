@@ -737,17 +737,59 @@ p {
   }
 }
 
-/* Scroll reveal choreography */
+/* Scroll reveal choreography — GPU-composited wave (Lead / Support / Stage) */
 .reveal {
   opacity: 0;
-  transform: translate3d(0, 16px, 0);
-  transition: opacity 460ms var(--ease-out) var(--reveal-delay, 0ms),
-    transform 460ms var(--ease-out) var(--reveal-delay, 0ms);
 }
 
 .reveal.is-visible {
   opacity: 1;
-  transform: translate3d(0, 0, 0);
+  animation: revealSupport 520ms var(--ease-out) var(--reveal-delay, 0ms) both;
+}
+
+.reveal-lead.is-visible {
+  animation: revealLead 620ms var(--ease-out) var(--reveal-delay, 0ms) both;
+}
+
+.reveal-support.is-visible {
+  animation: revealSupport 520ms var(--ease-out) var(--reveal-delay, 0ms) both;
+}
+
+.reveal-stage.is-visible {
+  animation: revealStage 640ms var(--ease-out) var(--reveal-delay, 0ms) both;
+}
+
+@keyframes revealLead {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 26px, 0) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes revealSupport {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes revealStage {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -755,14 +797,16 @@ p {
   .hero-lead,
   .hero-actions,
   .hero-facts,
-  .hero-visual {
+  .hero-visual,
+  .hero-cert-pill {
     animation: none;
   }
 
-  .reveal {
-    opacity: 1;
-    transform: none;
-    transition: none;
+  .reveal.is-visible,
+  .reveal-lead.is-visible,
+  .reveal-support.is-visible,
+  .reveal-stage.is-visible {
+    animation: fadeOnly 220ms ease-out both;
   }
 }
 
@@ -1077,12 +1121,18 @@ p {
   gap: 1rem;
 }
 
+#certificacoes {
+  scroll-margin-top: 88px;
+}
+
 .cert-item {
   background-color: var(--bg-surface);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
   padding: 1.25rem 1rem;
   text-align: center;
+  text-decoration: none;
+  color: inherit;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -1090,6 +1140,17 @@ p {
   transition: border-color var(--duration-fast) var(--ease-out),
     transform 220ms var(--ease-out),
     box-shadow 220ms var(--ease-out);
+}
+
+.cert-link-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  margin-top: auto;
+  padding-top: 0.25rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--bg-acai);
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -2051,8 +2112,20 @@ p {
   align-items: center;
   justify-content: center;
   box-shadow: 0 6px 16px -6px rgba(10, 2, 16, 0.4);
+  animation: heroCertIn 460ms var(--ease-out) var(--cert-delay, 210ms) both;
   transition: transform var(--duration-ui) var(--ease-out),
     border-color var(--duration-ui) var(--ease-out);
+}
+
+@keyframes heroCertIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
 }
 
 .hero-cert-pill.hero-cert-pill--clone {
@@ -2911,6 +2984,7 @@ p {
   .hero-cert-pill {
     flex-shrink: 0;
     padding: 0.42rem 0.72rem;
+    animation: none;
   }
 
   .hero-cert-pill img {

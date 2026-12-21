@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react';
  * Triggers a one-shot reveal when an element enters the viewport.
  * Immediately reveals under prefers-reduced-motion or without IntersectionObserver.
  */
-export function useReveal<T extends HTMLElement = HTMLDivElement>(threshold = 0.12) {
+export function useReveal<T extends HTMLElement = HTMLDivElement>(threshold = 0.08) {
   const ref = useRef<T>(null);
   const [visible, setVisible] = useState(() => {
     if (typeof window === 'undefined') return true;
@@ -29,7 +29,7 @@ export function useReveal<T extends HTMLElement = HTMLDivElement>(threshold = 0.
           }
         }
       },
-      { threshold, rootMargin: '0px 0px -36px 0px' }
+      { threshold, rootMargin: '0px 0px -48px 0px' }
     );
 
     observer.observe(el);

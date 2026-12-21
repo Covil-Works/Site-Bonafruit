@@ -23,8 +23,18 @@ export function Layout({ children }: LayoutProps) {
 
   useEffect(() => {
     setMenuOpen(false);
+    if (location.hash) {
+      const id = location.hash.slice(1);
+      window.requestAnimationFrame(() => {
+        const target = document.getElementById(id);
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+      return;
+    }
     window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
-  }, [location.pathname]);
+  }, [location.pathname, location.hash]);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
