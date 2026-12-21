@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+﻿import { Link } from 'react-router-dom';
 import { ArrowRight, Leaf, ShieldCheck, Target } from 'lucide-react';
 import {
   CERTIFICATIONS,
@@ -53,7 +53,7 @@ export function AboutPage() {
 
           <div className="media-frame">
             <img
-              src="/images/fabrica-bonafruit.png"
+              src="/images/fabrica-bonafruit.webp"
               alt="Estrutura industrial e linha de seleção da Bonafruit"
             />
           </div>

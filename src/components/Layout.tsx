@@ -1,4 +1,4 @@
-import { useState, useEffect, type ReactNode } from 'react';
+﻿import { useState, useEffect, type ReactNode } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { Instagram, Menu, MessageCircle, X } from 'lucide-react';
 import { COMPANY, buildWhatsAppUrl } from '../data/bonafruit';
@@ -34,7 +34,7 @@ export function Layout({ children }: LayoutProps) {
       <header className="site-header">
         <div className="container header-inner">
           <Link to="/" className="brand-link" aria-label="Bonafruit — Página inicial">
-            <img src="/images/logo-bonafruit.png" alt="Logo Bonafruit" />
+            <img src="/images/logo-bonafruit.webp" alt="Logo Bonafruit" />
             <div className="brand-wordmark">
               <span className="brand-name">Bonafruit</span>
               <span className="brand-sub">Inhangapi · PA</span>
@@ -129,7 +129,7 @@ export function Layout({ children }: LayoutProps) {
                 className="brand-link"
                 style={{ marginBottom: '1rem' }}
               >
-                <img src="/images/logo-bonafruit.png" alt="Bonafruit" />
+                <img src="/images/logo-bonafruit.webp" alt="Bonafruit" />
                 <div className="brand-wordmark">
                   <span className="brand-name" style={{ color: '#FAF7F2' }}>
                     Bonafruit

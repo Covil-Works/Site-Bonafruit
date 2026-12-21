@@ -1,4 +1,4 @@
-export type ProductCategory = 'polpa' | 'sorbet';
+﻿export type ProductCategory = 'polpa' | 'sorbet';
 
 export interface Product {
   id: string;
@@ -67,7 +67,7 @@ export const PRODUCTS: Product[] = [
       'Sachês individuais de 100g ideais para varejo, supermercados e porcionamento padronizado sem desperdício.',
     description:
       'Polpa pura de açaí pasteurizada e congelada em sachês individuais de 100g. Disponível nas concentrações de 8%, 12% e 14% de sólidos totais, nas versões convencional e orgânica certificada.',
-    image: '/images/polpa-100g.png',
+    image: '/images/polpa-100g.webp',
     packaging: 'Sachê individual 100g',
     solids: '8%, 12% e 14% de sólidos totais',
     certificationTypes: ['Convencional', 'Orgânico Certificado'],
@@ -85,7 +85,7 @@ export const PRODUCTS: Product[] = [
       'Embalagem de 1kg de alta rotatividade para food service, açaiterias, restaurantes e preparo artesanal de cremes.',
     description:
       'Polpa de açaí pasteurizada e congelada em pacote de 1kg com barreira de proteção e rastreabilidade de lote. Formulações de 8%, 12% e 14% de sólidos totais, convencional ou orgânica.',
-    image: '/images/polpa-1kg.png',
+    image: '/images/polpa-1kg.webp',
     packaging: 'Pacote selado 1kg',
     solids: '8%, 12% e 14% de sólidos totais',
     certificationTypes: ['Convencional', 'Orgânico Certificado'],
@@ -103,7 +103,7 @@ export const PRODUCTS: Product[] = [
       'Balde lacrado de 18kg desenvolvido para redes de sorveterias, franquias e operações de médio e grande volume.',
     description:
       'Polpa de açaí pura acondicionada em balde sanitizado de 18kg com tampa de vedação e alça reforçada. Mantém cor intensa, textura uniforme e padrão microbiológico para batimento em escala.',
-    image: '/images/polpa-18kg.png',
+    image: '/images/polpa-18kg.webp',
     packaging: 'Balde plástico lacrado 18kg',
     solids: '8%, 12% e 14% de sólidos totais',
     certificationTypes: ['Convencional', 'Orgânico Certificado'],
@@ -121,7 +121,7 @@ export const PRODUCTS: Product[] = [
       'Tambor metálico de 170kg com bolsa asséptica/congelada para indústrias de alimentos, bebidas e exportação em container.',
     description:
       'Solução industrial em tambor de 170kg projetada para indústrias de bebidas, sorvetes, suplementos e importadores internacionais. Disponível em 8%, 12% e 14% de sólidos, convencional e orgânico.',
-    image: '/images/polpa-170kg.png',
+    image: '/images/polpa-170kg.webp',
     packaging: 'Tambor industrial 170kg',
     solids: '8%, 12% e 14% de sólidos totais',
     certificationTypes: ['Convencional', 'Orgânico Certificado'],
@@ -139,7 +139,7 @@ export const PRODUCTS: Product[] = [
       'O sabor tradicional da Amazônia pronto para consumo, em pote de 220g acompanhado de granola crocante.',
     description:
       'Creme de açaí pronto para consumo elaborado com polpa de 12% de sólidos, textura cremosa e porção de granola na tampa para misturar e saborear.',
-    image: '/images/sorbet-220g-tradicional.png',
+    image: '/images/sorbet-220g-tradicional.webp',
     packaging: 'Pote 220g com compartimento de granola',
     solids: 'Açaí com 12% de sólidos',
     ingredients:
@@ -158,7 +158,7 @@ export const PRODUCTS: Product[] = [
       'Combinação clássica de açaí amazônico com toque de banana, em pote prático de 220g com granola.',
     description:
       'Sorbet de açaí pronto para consumo com concentrado de banana, equilibrando doçura natural e cremosidade. Acompanha granola para consumo imediato.',
-    image: '/images/sorbet-220g-banana.png',
+    image: '/images/sorbet-220g-banana.webp',
     packaging: 'Pote 220g com compartimento de granola',
     solids: 'Açaí com 12% de sólidos',
     ingredients:
@@ -177,7 +177,7 @@ export const PRODUCTS: Product[] = [
       'Açaí cremoso com nota frutada de morango, pronto para consumo no formato 220g com granola.',
     description:
       'Sorbet pronto para consumo que une o açaí da Amazônia (12% de sólidos) ao concentrado de morango, acompanhado de granola crocante.',
-    image: '/images/sorbet-220g-morango.png',
+    image: '/images/sorbet-220g-morango.webp',
     packaging: 'Pote 220g com compartimento de granola',
     solids: 'Açaí com 12% de sólidos',
     ingredients:
@@ -196,7 +196,7 @@ export const PRODUCTS: Product[] = [
       'Açaí energizante com concentrado de guaraná, em pote de 220g pronto para consumo com granola.',
     description:
       'Sorbet de açaí com concentrado de guaraná, combinando dois frutos emblemáticos da Amazônia em textura cremosa pronta para servir.',
-    image: '/images/sorbet-220g-guarana.png',
+    image: '/images/sorbet-220g-guarana.webp',
     packaging: 'Pote 220g com compartimento de granola',
     solids: 'Açaí com 12% de sólidos',
     ingredients:
@@ -215,7 +215,7 @@ export const PRODUCTS: Product[] = [
       'Caixas térmicas de 5kg e 10kg com sorbet de açaí com banana pronto para servir em balcão e buffet.',
     description:
       'Apresentação profissional em caixas de 5kg e 10kg para sorveterias, buffets, lanchonetes e franquias que precisam de produto padronizado e pronto para servir.',
-    image: '/images/sorbet-caixa-banana.png',
+    image: '/images/sorbet-caixa-banana.webp',
     packaging: 'Caixas de 5kg e 10kg',
     solids: 'Açaí com 12% de sólidos',
     ingredients:
@@ -292,7 +292,7 @@ export const CERTIFICATIONS: Certification[] = [
     scope: 'Mercado Nacional',
     description:
       'Certificação oficial que atesta cultivo e processamento livres de agrotóxicos e químicos sintéticos.',
-    image: '/images/cert-organico-brasil.png',
+    image: '/images/cert-organico-brasil.webp',
   },
   {
     id: 'ibd',
@@ -300,7 +300,7 @@ export const CERTIFICATIONS: Certification[] = [
     scope: 'Auditoria Orgânica',
     description:
       'Inspeção independente de rastreabilidade agrícola, manejo sustentável e boas práticas na Amazônia.',
-    image: '/images/cert-ibd.png',
+    image: '/images/cert-ibd.webp',
   },
   {
     id: 'usda-organic',
@@ -308,7 +308,7 @@ export const CERTIFICATIONS: Certification[] = [
     scope: 'Estados Unidos',
     description:
       'Conformidade com o padrão orgânico do Departamento de Agricultura dos Estados Unidos.',
-    image: '/images/cert-usda-organic.png',
+    image: '/images/cert-usda-organic.webp',
   },
   {
     id: 'fda',
@@ -316,7 +316,7 @@ export const CERTIFICATIONS: Certification[] = [
     scope: 'Estados Unidos',
     description:
       'Atendimento aos requisitos regulatórios da U.S. Food & Drug Administration para exportação e distribuição.',
-    image: '/images/cert-fda.png',
+    image: '/images/cert-fda.webp',
   },
   {
     id: 'eu-organic',
@@ -324,7 +324,7 @@ export const CERTIFICATIONS: Certification[] = [
     scope: 'União Europeia',
     description:
       'Conformidade com as exigências sanitárias e orgânicas do mercado europeu para produtos naturais.',
-    image: '/images/cert-eu-organic.png',
+    image: '/images/cert-eu-organic.webp',
   },
 ];
 

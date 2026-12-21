@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+﻿import { Link } from 'react-router-dom';
 import { ArrowRight, Globe2, MessageCircle, ShieldCheck } from 'lucide-react';
 import {
   CERTIFICATIONS,
@@ -71,8 +71,9 @@ export function HomePage() {
 
           <div className="hero-visual">
             <img
-              src="/images/linha-produtos.png"
+              src="/images/linha-produtos.webp"
               alt="Linha completa de embalagens Bonafruit: polpas e sorbets de açaí"
+              decoding="async"
             />
           </div>
         </div>
@@ -108,8 +109,10 @@ export function HomePage() {
                 </Link>
               </div>
               <img
-                src="/images/polpa-1kg.png"
+                src="/images/polpa-1kg.webp"
                 alt="Embalagem de Polpa de Açaí Bonafruit 1kg"
+                loading="lazy"
+                decoding="async"
               />
             </article>
 
@@ -126,8 +129,10 @@ export function HomePage() {
                 </Link>
               </div>
               <img
-                src="/images/sorbet-220g-tradicional.png"
+                src="/images/sorbet-220g-tradicional.webp"
                 alt="Pote de Sorbet Bonafruit 220g Tradicional"
+                loading="lazy"
+                decoding="async"
               />
             </article>
           </div>
@@ -192,7 +197,7 @@ export function HomePage() {
           <div className="certs-grid">
             {CERTIFICATIONS.map((cert) => (
               <div key={cert.id} className="cert-item">
-                <img src={cert.image} alt={cert.name} />
+                <img src={cert.image} alt={cert.name} loading="lazy" decoding="async" />
                 <div>
                   <div className="cert-name">{cert.name}</div>
                   <div className="cert-scope">{cert.scope}</div>
@@ -207,8 +212,10 @@ export function HomePage() {
         <div className="container split-feature">
           <div className="bowl-showcase">
             <img
-              src="/images/acai-tigela.png"
+              src="/images/acai-tigela.webp"
               alt="Tigela de açaí Bonafruit com frutos frescos e folhas de palmeira"
+              loading="lazy"
+              decoding="async"
             />
           </div>
 
@@ -254,8 +261,10 @@ export function HomePage() {
 
           <div className="media-frame" style={{ borderColor: 'var(--border-on-dark)' }}>
             <img
-              src="/images/fabrica-bonafruit.png"
+              src="/images/fabrica-bonafruit.webp"
               alt="Linha de seleção e processamento de açaí na fábrica Bonafruit"
+              loading="lazy"
+              decoding="async"
             />
           </div>
         </div>

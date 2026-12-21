@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+﻿import { Link } from 'react-router-dom';
 import {
   Building2,
   CheckCircle2,
@@ -123,7 +123,7 @@ export function ExportPage() {
 
           <div className="media-frame">
             <img
-              src="/images/exportacao-bonafruit.png"
+              src="/images/exportacao-bonafruit.webp"
               alt="Logística internacional e container Bonafruit"
             />
           </div>
