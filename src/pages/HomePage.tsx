@@ -1,4 +1,4 @@
-﻿import { useEffect, useState, type CSSProperties } from 'react';
+﻿import { useEffect, useState, type CSSProperties, type TouchEvent } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ArrowLeft,
@@ -88,15 +88,17 @@ function ProductShowcaseCarousel({ visible }: { visible: boolean }) {
   const [activeIndex, setActiveIndex] = useState(0);
   const [isTransitioning, setIsTransitioning] = useState(true);
   const [paused, setPaused] = useState(false);
+  const [touchStartX, setTouchStartX] = useState<number | null>(null);
   const total = FEATURED_SLIDES.length;
 
   useEffect(() => {
     if (paused) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const isMobile = window.matchMedia('(max-width: 768px)').matches;
     const timer = window.setInterval(() => {
       setIsTransitioning(true);
       setActiveIndex((prev) => prev + 1);
-    }, 3400);
+    }, isMobile ? 2200 : 3400);
     return () => window.clearInterval(timer);
   }, [paused]);
 
@@ -115,6 +117,24 @@ function ProductShowcaseCarousel({ visible }: { visible: boolean }) {
   const handleNext = () => {
     setIsTransitioning(true);
     setActiveIndex((prev) => (prev + 1 > total ? 1 : prev + 1));
+  };
+
+  const handleTouchStart = (e: TouchEvent<HTMLDivElement>) => {
+    setPaused(true);
+    setTouchStartX(e.touches[0].clientX);
+  };
+
+  const handleTouchEnd = (e: TouchEvent<HTMLDivElement>) => {
+    if (touchStartX !== null) {
+      const deltaX = e.changedTouches[0].clientX - touchStartX;
+      if (deltaX < -38) {
+        handleNext();
+      } else if (deltaX > 38) {
+        handlePrev();
+      }
+    }
+    setTouchStartX(null);
+    setPaused(false);
   };
 
   const currentDot = activeIndex % total;
@@ -137,7 +157,11 @@ function ProductShowcaseCarousel({ visible }: { visible: boolean }) {
           <ArrowLeft size={18} />
         </button>
 
-        <div className="carousel-viewport">
+        <div
+          className="carousel-viewport"
+          onTouchStart={handleTouchStart}
+          onTouchEnd={handleTouchEnd}
+        >
           <div
             className="carousel-track"
             onTransitionEnd={handleTransitionEnd}
@@ -209,7 +233,12 @@ function ProductShowcaseCarousel({ visible }: { visible: boolean }) {
   );
 }
 
-export function HomePage() {
+interface HomePageProps {
+  variant?: 'default' | 'purple';
+}
+
+export function HomePage({ variant = 'default' }: HomePageProps) {
+  const isPurple = variant === 'purple';
   const whatsappUrl = buildWhatsAppUrl(
     'Olá! Vi o site da Bonafruit e gostaria de solicitar uma cotação.'
   );
@@ -218,7 +247,7 @@ export function HomePage() {
   const exportReveal = useReveal();
 
   return (
-    <>
+    <div className={isPurple ? 'home-v2' : undefined}>
       <PageMeta
         title="Bonafruit — Polpa e Sorbet de Açaí da Amazônia desde 2005"
         description="Produção verticalizada em Inhangapi/PA desde 2005, com certificações orgânicas internacionais e exportação para o mundo todo."
@@ -257,12 +286,23 @@ export function HomePage() {
                 <span className="hero-dot" aria-hidden="true" />
                 <span>5 Certificações Internacionais</span>
               </div>
-              <div className="hero-certs-logos">
-                {CERTIFICATIONS.map((cert) => (
-                  <div key={cert.id} className="hero-cert-pill" title={cert.name}>
-                    <img src={cert.image} alt={cert.name} decoding="async" />
-                  </div>
-                ))}
+              <div className="hero-certs-marquee">
+                <div className="hero-certs-logos">
+                  {CERTIFICATIONS.map((cert) => (
+                    <div key={cert.id} className="hero-cert-pill" title={cert.name}>
+                      <img src={cert.image} alt={cert.name} decoding="async" />
+                    </div>
+                  ))}
+                  {CERTIFICATIONS.map((cert) => (
+                    <div
+                      key={`${cert.id}-clone`}
+                      className="hero-cert-pill hero-cert-pill--clone"
+                      aria-hidden="true"
+                    >
+                      <img src={cert.image} alt="" decoding="async" />
+                    </div>
+                  ))}
+                </div>
               </div>
             </div>
           </div>
@@ -277,12 +317,19 @@ export function HomePage() {
             />
           </div>
         </div>
+
+        <FluidWaveDivider
+          topColor="transparent"
+          bottomColor={isPurple ? '#1A4D20' : '#FFFFFF'}
+          className="fluid-divider--overlay-bottom"
+        />
       </section>
 
-      <FluidWaveDivider topColor="#FAF7F2" bottomColor="#FFFFFF" />
-
       {/* 2. Carrossel unificado de produtos (2 itens visíveis por vez) */}
-      <section className="section" style={{ backgroundColor: '#FFFFFF' }}>
+      <section
+        className="section"
+        style={{ backgroundColor: isPurple ? '#1A4D20' : '#FFFFFF' }}
+      >
         <div className="container">
           <div className="section-header">
             <div>
@@ -304,15 +351,22 @@ export function HomePage() {
         </div>
       </section>
 
-      <FluidWaveDivider topColor="#FFFFFF" bottomColor="#F4EDF9" flip />
+      <FluidWaveDivider
+        topColor={isPurple ? '#1A4D20' : '#FFFFFF'}
+        bottomColor={isPurple ? '#36134B' : '#F4EDF9'}
+        flip
+      />
 
       {/* 3. Processo em 6 etapas com ilustrações vetoriais animadas */}
       <ProcessShowcase />
 
-      <FluidWaveDivider topColor="#F4EDF9" bottomColor="#240B33" />
-
       {/* 4. Benefícios e nutrientes do açaí */}
-      <section className="section section-acai-royal">
+      <section className="section section-acai-royal section-acai-royal--waves">
+        <FluidWaveDivider
+          topColor={isPurple ? '#36134B' : '#F4EDF9'}
+          fillTop
+          className="fluid-divider--overlay-top"
+        />
         <div ref={nutrientsReveal.ref} className="container split-feature">
           <div
             className={`bowl-showcase reveal ${nutrientsReveal.visible ? 'is-visible' : ''}`}
@@ -350,12 +404,16 @@ export function HomePage() {
             </div>
           </div>
         </div>
+        <FluidWaveDivider
+          topColor="transparent"
+          bottomColor={isPurple ? '#240B33' : '#FAF7F2'}
+          flip
+          className="fluid-divider--overlay-bottom"
+        />
       </section>
 
-      <FluidWaveDivider topColor="#240B33" bottomColor="#FAF7F2" flip />
-
       {/* 5. Exportação global */}
-      <section className="section">
+      <section className={isPurple ? 'section home-v2-export' : 'section'}>
         <div ref={exportReveal.ref} className="container split-feature">
           <div
             className={`reveal ${exportReveal.visible ? 'is-visible' : ''}`}
@@ -399,6 +457,6 @@ export function HomePage() {
           </div>
         </div>
       </section>
-    </>
+    </div>
   );
 }

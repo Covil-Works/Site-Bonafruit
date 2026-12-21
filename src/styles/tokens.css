@@ -29,10 +29,10 @@
   --border-strong: #c8b8d4;
   --border-on-dark: rgba(250, 247, 242, 0.16);
 
-  /* Typography — Expressive Syne Display + Plus Jakarta Sans */
-  --font-display: 'Syne', system-ui, -apple-system, sans-serif;
-  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+  /* Typography — Bricolage Grotesque Display + Work Sans + JetBrains Mono */
+  --font-display: 'Bricolage Grotesque', system-ui, -apple-system, sans-serif;
+  --font-sans: 'Work Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
   /* Spacing & Layout */
   --container-max: 1200px;

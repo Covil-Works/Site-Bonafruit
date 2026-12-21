@@ -8,6 +8,29 @@ html {
   scroll-behavior: smooth;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+}
+
+button,
+a,
+[role='button'] {
+  touch-action: manipulation;
+}
+
+button,
+[role='button'] {
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+@media (pointer: coarse) {
+  input,
+  textarea,
+  select {
+    font-size: 16px;
+  }
 }
 
 body {
@@ -87,6 +110,12 @@ p {
 }
 
 .hero-grid > *,
+.fluid-hero-grid > *,
+.fluid-line-card > *,
+.product-carousel > *,
+.carousel-stage > *,
+.process-stage-grid > *,
+.process-steps-list > *,
 .split-feature > *,
 .line-split > *,
 .line-panel > *,
@@ -108,6 +137,7 @@ p {
   position: sticky;
   top: 0;
   z-index: 40;
+  padding-top: env(safe-area-inset-top, 0px);
   background-color: rgba(250, 247, 242, 0.94);
   backdrop-filter: blur(10px);
   border-top: 3px solid var(--bg-acai);
@@ -193,14 +223,22 @@ p {
   transition: transform var(--duration-ui) var(--ease-out);
 }
 
-.nav-link:hover,
 .nav-link.active {
   color: var(--bg-acai);
 }
 
-.nav-link:hover::after,
 .nav-link.active::after {
   transform: scaleX(1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .nav-link:hover {
+    color: var(--bg-acai);
+  }
+
+  .nav-link:hover::after {
+    transform: scaleX(1);
+  }
 }
 
 .header-actions {
@@ -224,9 +262,11 @@ p {
     border-color var(--duration-fast) var(--ease-out);
 }
 
-.icon-link:hover {
-  background-color: var(--bg-surface-muted);
-  border-color: var(--border-strong);
+@media (hover: hover) and (pointer: fine) {
+  .icon-link:hover {
+    background-color: var(--bg-surface-muted);
+    border-color: var(--border-strong);
+  }
 }
 
 .mobile-menu-btn {
@@ -255,6 +295,7 @@ p {
 
 .mobile-drawer-inner {
   overflow: hidden;
+  overscroll-behavior: contain;
 }
 
 .mobile-drawer.open {
@@ -336,10 +377,6 @@ p {
   color: var(--text-on-dark);
 }
 
-.btn-primary:hover {
-  background-color: var(--bg-acai-deep);
-}
-
 .btn-whatsapp {
   background-color: var(--accent-whatsapp);
   color: #ffffff;
@@ -347,17 +384,9 @@ p {
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.16);
 }
 
-.btn-whatsapp:hover {
-  background-color: var(--accent-whatsapp-hover);
-}
-
 .btn-gold {
   background-color: var(--accent-gold);
   color: #1a1122;
-}
-
-.btn-gold:hover {
-  background-color: #c29203;
 }
 
 .btn-outline {
@@ -366,18 +395,32 @@ p {
   color: var(--text-primary);
 }
 
-.btn-outline:hover {
-  background-color: var(--bg-surface-muted);
-}
-
 .btn-outline-light {
   background-color: transparent;
   border-color: rgba(250, 247, 242, 0.36);
   color: var(--text-on-dark);
 }
 
-.btn-outline-light:hover {
-  background-color: rgba(250, 247, 242, 0.1);
+@media (hover: hover) and (pointer: fine) {
+  .btn-primary:hover {
+    background-color: var(--bg-acai-deep);
+  }
+
+  .btn-whatsapp:hover {
+    background-color: var(--accent-whatsapp-hover);
+  }
+
+  .btn-gold:hover {
+    background-color: #c29203;
+  }
+
+  .btn-outline:hover {
+    background-color: var(--bg-surface-muted);
+  }
+
+  .btn-outline-light:hover {
+    background-color: rgba(250, 247, 242, 0.1);
+  }
 }
 
 /* Sections */
@@ -406,7 +449,29 @@ p {
     #240b33 100%
   );
   color: var(--text-on-dark);
-  border-bottom: 1px solid var(--border-on-dark);
+}
+
+.section-acai-royal--waves {
+  position: relative;
+  padding-block: clamp(5.5rem, 8.5vw, 7.5rem);
+}
+
+.fluid-divider--overlay-top {
+  position: absolute;
+  top: -2px;
+  left: 0;
+  right: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.fluid-divider--overlay-bottom {
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  right: 0;
+  z-index: 3;
+  pointer-events: none;
 }
 
 .section-acai-royal .section-lead {
@@ -1193,8 +1258,10 @@ p {
   text-decoration: none;
 }
 
-.breadcrumb a:hover {
-  text-decoration: underline;
+@media (hover: hover) and (pointer: fine) {
+  .breadcrumb a:hover {
+    text-decoration: underline;
+  }
 }
 
 /* Product Detail */
@@ -1355,7 +1422,7 @@ p {
 .site-footer {
   background-color: var(--bg-acai-deep);
   color: var(--text-on-dark);
-  padding-block: 3.5rem 2rem;
+  padding-block: 3.5rem calc(2rem + env(safe-area-inset-bottom, 0px));
   border-top: 4px solid var(--accent-gold);
 }
 
@@ -1389,9 +1456,11 @@ p {
   text-decoration: none;
 }
 
-.footer-list a:hover {
-  color: var(--text-on-dark);
-  text-decoration: underline;
+@media (hover: hover) and (pointer: fine) {
+  .footer-list a:hover {
+    color: var(--text-on-dark);
+    text-decoration: underline;
+  }
 }
 
 .footer-bottom {
@@ -1407,8 +1476,8 @@ p {
 /* Floating WhatsApp Chat Widget â€” blueprint/whatsapp-button */
 .whatsapp-widget {
   position: fixed;
-  right: clamp(1rem, 3vw, 2rem);
-  bottom: clamp(1rem, 3vw, 2rem);
+  right: calc(clamp(1rem, 3vw, 2rem) + env(safe-area-inset-right, 0px));
+  bottom: calc(clamp(1rem, 3vw, 2rem) + env(safe-area-inset-bottom, 0px));
   z-index: 400;
   display: flex;
   flex-direction: column;
@@ -1421,8 +1490,8 @@ p {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 78.4px;
-  height: 78.4px;
+  width: 84px;
+  height: 84px;
   padding: 0;
   border: 0;
   border-radius: 9999px;
@@ -1430,7 +1499,7 @@ p {
   color: #ffffff;
   cursor: pointer;
   pointer-events: auto;
-  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 10px 24px rgba(24, 134, 66, 0.42);
   transition: background-color 180ms var(--ease-out),
     transform 180ms var(--ease-out);
   animation: whatsappGentleJumps 1s 5s infinite;
@@ -1453,8 +1522,8 @@ p {
 }
 
 .whatsapp-trigger svg {
-  width: 40.6px;
-  height: 40.6px;
+  width: 44px;
+  height: 44px;
   fill: currentColor;
 }
 
@@ -1552,12 +1621,17 @@ p {
   cursor: pointer;
 }
 
-.whatsapp-panel-header button:hover {
-  background: rgba(0, 0, 0, 0.12);
+@media (hover: hover) and (pointer: fine) {
+  .whatsapp-panel-header button:hover {
+    background: rgba(0, 0, 0, 0.12);
+  }
 }
 
 .whatsapp-chat-body {
   min-height: 300px;
+  max-height: min(65dvh, 420px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
   padding: 1rem 0.85rem 0.9rem;
 }
 
@@ -1768,13 +1842,13 @@ p {
   }
 
   .whatsapp-trigger {
-    width: 56px;
-    height: 56px;
+    width: 68px;
+    height: 68px;
   }
 
   .whatsapp-trigger svg {
-    width: 30px;
-    height: 30px;
+    width: 36px;
+    height: 36px;
   }
 }
 
@@ -1790,8 +1864,14 @@ p {
 
 .fluid-hero {
   position: relative;
-  background-color: var(--bg-page);
-  padding-block: clamp(2.5rem, 5.5vw, 4.75rem) clamp(2rem, 4vw, 3.5rem);
+  background: radial-gradient(
+    circle at 76% 36%,
+    #3d1757 0%,
+    #2a0d3b 52%,
+    #240b33 100%
+  );
+  color: var(--text-on-dark);
+  padding-block: clamp(2.75rem, 5.5vw, 4.75rem) clamp(5rem, 8.5vw, 7.25rem);
   overflow: hidden;
 }
 
@@ -1800,13 +1880,13 @@ p {
 }
 
 .fluid-hero .palm-layer-far {
-  opacity: 0.34;
+  opacity: 0.24;
   transform-origin: 95% 88%;
   animation: palmCanopySway 4.2s ease-in-out infinite;
 }
 
 .fluid-hero .palm-layer-near {
-  opacity: 0.48;
+  opacity: 0.36;
   transform-origin: 95% 90%;
   animation: palmCanopySway 5.2s ease-in-out infinite reverse;
 }
@@ -1824,14 +1904,24 @@ p {
 }
 
 .fluid-hero .palm-stem {
-  stroke: #1d5522;
+  stroke: #348f3b;
   stroke-width: 2.2;
 }
 
 .fluid-hero .palm-leaflet {
-  fill: #266b2b;
-  stroke: #1d5522;
+  fill: #3ea646;
+  stroke: #266b2b;
   stroke-width: 0.5;
+}
+
+.fluid-hero .hero-fluid-svg path:first-child {
+  fill: #6a2891;
+  opacity: 0.36;
+}
+
+.fluid-hero .hero-fluid-svg path:last-child {
+  fill: #36134b;
+  opacity: 0.85;
 }
 
 @keyframes palmCanopySway {
@@ -1861,34 +1951,34 @@ p {
   align-items: center;
   gap: 0.65rem;
   font-weight: 700;
-  font-size: 0.92rem;
-  color: var(--accent-leaf);
+  font-size: 0.94rem;
+  color: #f2c438;
   margin-bottom: 1.15rem;
   animation: heroEnter 450ms var(--ease-out) both;
 }
 
 .hero-dot {
-  width: 6px;
-  height: 6px;
+  width: 5px;
+  height: 5px;
   border-radius: 999px;
-  background-color: var(--accent-gold);
+  background-color: rgba(250, 247, 242, 0.45);
 }
 
 .fluid-hero-title {
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: clamp(1.75rem, 3.3vw, 3.05rem);
-  line-height: 1.08;
+  font-size: clamp(2.15rem, 4vw, 3.55rem);
+  line-height: 1.06;
   letter-spacing: -0.025em;
-  color: var(--bg-acai-deep);
+  color: var(--text-on-dark);
   margin-bottom: 1.15rem;
   animation: heroEnter 560ms var(--ease-out) both;
 }
 
 .fluid-hero-lead {
-  font-size: clamp(1.05rem, 1.3vw, 1.22rem);
+  font-size: clamp(1.05rem, 1.3vw, 1.2rem);
   line-height: 1.6;
-  color: var(--text-secondary);
+  color: var(--text-on-dark-muted);
   max-width: 48ch;
   margin-bottom: 1.85rem;
   animation: heroEnter 500ms var(--ease-out) 70ms both;
@@ -1902,9 +1992,34 @@ p {
   animation: heroEnter 460ms var(--ease-out) 130ms both;
 }
 
+.fluid-hero .btn-primary {
+  background-color: var(--accent-gold);
+  color: #1a1122;
+  font-weight: 700;
+}
+
+.fluid-hero .btn-outline {
+  background-color: rgba(250, 247, 242, 0.08);
+  border-color: rgba(250, 247, 242, 0.42);
+  color: var(--text-on-dark);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .fluid-hero .btn-primary:hover {
+    background-color: #e6b110;
+    color: #1a1122;
+  }
+
+  .fluid-hero .btn-outline:hover {
+    background-color: rgba(250, 247, 242, 0.16);
+    border-color: var(--accent-gold);
+    color: #ffffff;
+  }
+}
+
 .hero-certs-strip {
   padding-top: 1.5rem;
-  border-top: 1px solid var(--border-subtle);
+  border-top: 1px solid var(--border-on-dark);
   animation: heroEnter 460ms var(--ease-out) 180ms both;
 }
 
@@ -1912,31 +2027,40 @@ p {
   display: block;
   font-size: 0.85rem;
   font-weight: 600;
-  color: var(--text-muted);
+  color: var(--text-on-dark-muted);
   margin-bottom: 0.75rem;
+}
+
+.hero-certs-marquee {
+  width: 100%;
 }
 
 .hero-certs-logos {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.75rem;
+  gap: 0.85rem;
 }
 
 .hero-cert-pill {
-  background-color: #ffffff;
-  border: 1px solid var(--border-subtle);
-  border-radius: 12px;
-  padding: 0.45rem 0.75rem;
+  background-color: #faf7f2;
+  border: 1px solid rgba(250, 247, 242, 0.28);
+  border-radius: 14px;
+  padding: 0.55rem 0.95rem;
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  box-shadow: 0 6px 16px -6px rgba(10, 2, 16, 0.4);
   transition: transform var(--duration-ui) var(--ease-out),
     border-color var(--duration-ui) var(--ease-out);
 }
 
+.hero-cert-pill.hero-cert-pill--clone {
+  display: none;
+}
+
 .hero-cert-pill img {
-  height: 36px;
+  height: 54px;
   width: auto;
   object-fit: contain;
 }
@@ -1944,7 +2068,7 @@ p {
 @media (hover: hover) and (pointer: fine) {
   .hero-cert-pill:hover {
     transform: translateY(-2px);
-    border-color: var(--bg-acai);
+    border-color: var(--accent-gold);
   }
 }
 
@@ -1981,15 +2105,37 @@ p {
 
 /* Fluid Wave Dividers */
 .fluid-divider {
+  position: relative;
+  z-index: 2;
   width: 100%;
   line-height: 0;
   overflow: hidden;
+  margin-block: -1px;
+}
+
+.fluid-divider.fluid-divider--overlay-top,
+.fluid-divider.fluid-divider--overlay-bottom {
+  position: absolute;
+  left: 0;
+  right: 0;
+  z-index: 3;
+  margin-block: 0;
+  pointer-events: none;
+}
+
+.fluid-divider.fluid-divider--overlay-top {
+  top: -2px;
+}
+
+.fluid-divider.fluid-divider--overlay-bottom {
+  bottom: -2px;
 }
 
 .fluid-divider svg {
   display: block;
   width: 100%;
   height: clamp(38px, 5vw, 76px);
+  transform: translateZ(0);
 }
 
 /* Fluid Line Cards */
@@ -2002,6 +2148,7 @@ p {
   border: 1px solid var(--border-subtle);
   border-radius: 28px 16px 28px 16px;
   padding: clamp(1.5rem, 3vw, 2.25rem);
+  overflow: hidden;
   transition: transform var(--duration-ui) var(--ease-out),
     border-color var(--duration-ui) var(--ease-out),
     box-shadow var(--duration-ui) var(--ease-out);
@@ -2030,18 +2177,23 @@ p {
   background-color: #ffffff;
   border-radius: 18px;
   padding: 1rem;
+  overflow: hidden;
 }
 
 .line-slide-link {
-  display: grid;
-  place-items: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   width: 100%;
-  height: 220px;
+  height: 210px;
+  overflow: hidden;
 }
 
 .line-slide-img {
-  max-height: 210px;
-  width: auto;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
   object-fit: contain;
   animation: panelSwap 260ms var(--ease-out) both;
   transition: transform 280ms var(--ease-out);
@@ -2236,11 +2388,43 @@ p {
   margin-bottom: 0.35rem;
 }
 
+.process-step-title-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-width: 0;
+}
+
+.process-step-index {
+  display: inline-grid;
+  place-items: center;
+  min-width: 28px;
+  height: 26px;
+  padding-inline: 0.35rem;
+  border-radius: 8px;
+  background-color: var(--bg-acai-tint);
+  color: var(--bg-acai);
+  font-size: 0.78rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.process-step-btn.is-active .process-step-index {
+  background-color: var(--bg-acai);
+  color: var(--accent-gold);
+}
+
 .process-step-name {
   font-family: var(--font-display);
   font-weight: 700;
   font-size: 1.12rem;
   color: var(--bg-acai-deep);
+}
+
+.process-step-control-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
 }
 
 .process-step-control {
@@ -2249,10 +2433,26 @@ p {
   color: var(--accent-leaf);
 }
 
+.process-step-chevron {
+  display: none;
+  color: var(--text-muted);
+  flex-shrink: 0;
+  transition: transform 220ms var(--ease-out), color 220ms var(--ease-out);
+}
+
+.process-step-btn.is-active .process-step-chevron {
+  transform: rotate(180deg);
+  color: var(--bg-acai);
+}
+
 .process-step-summary {
   font-size: 0.92rem;
   color: var(--text-secondary);
   line-height: 1.5;
+}
+
+.process-step-mobile-collapse {
+  display: none;
 }
 
 .process-visual-panel {
@@ -2489,11 +2689,20 @@ p {
   .fluid-hero-grid,
   .fluid-line-card,
   .process-stage-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .fluid-hero-visual {
+    order: -1;
+    min-height: 0;
   }
 
   .carousel-stage {
     gap: 0.45rem;
+  }
+
+  .carousel-viewport {
+    touch-action: pan-y;
   }
 
   .carousel-track {
@@ -2509,8 +2718,315 @@ p {
   }
 
   .process-visual-panel {
-    position: static;
+    display: none;
+  }
+
+  .process-step-chevron {
+    display: inline-block;
+  }
+
+  .process-step-mobile-collapse {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition:
+      grid-template-rows 380ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 280ms ease-out;
+  }
+
+  .process-step-mobile-collapse-inner {
+    overflow: hidden;
+  }
+
+  .process-step-mobile-art {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    overflow: hidden;
+    margin-top: 0.95rem;
+    padding: 0.85rem;
+    background-color: #ffffff;
+    border: 1px solid var(--border-subtle);
+    border-radius: 16px;
+    transform: translateY(-6px) scale(0.96);
+    transition: transform 380ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .process-step-btn.is-active .process-step-mobile-collapse {
+    grid-template-rows: 1fr;
+    opacity: 1;
+  }
+
+  .process-step-btn.is-active .process-step-mobile-art {
+    transform: translateY(0) scale(1);
+  }
+
+  .process-step-mobile-art .process-svg,
+  .process-step-mobile-art .process-png {
+    width: 100%;
+    max-width: 240px;
+    max-height: 200px;
+    height: auto;
+    object-fit: contain;
+  }
+}
+
+@media (max-width: 900px) and (prefers-reduced-motion: reduce) {
+  .process-step-mobile-collapse,
+  .process-step-mobile-art {
+    transition: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .header-inner {
+    min-height: 64px;
+    gap: 0.75rem;
+  }
+
+  .brand-link img {
+    width: 40px;
+    height: 40px;
+  }
+
+  .brand-name {
+    font-size: 1.12rem;
+  }
+
+  .section {
+    padding-block: 2.75rem;
+  }
+
+  .section-header {
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .section-header .btn {
+    width: 100%;
+  }
+
+  .fluid-hero {
+    padding-block: 1.5rem 4.25rem;
+  }
+
+  .fluid-hero-grid {
+    gap: 1.25rem;
+  }
+
+  .fluid-hero-visual {
+    min-height: 0;
+    padding-block: 0.25rem;
+    width: 100%;
+  }
+
+  .hero-fluid-svg {
+    inset: -4% 4%;
+    width: 92%;
+    height: 108%;
+  }
+
+  .hero-product-img {
+    width: min(88%, 310px);
+    max-height: 225px;
+    object-fit: contain;
+    margin-inline: auto;
+  }
+
+  .fluid-hero-title {
+    font-size: clamp(1.75rem, 7.2vw, 2.25rem);
+    line-height: 1.1;
+    margin-bottom: 0.75rem;
+  }
+
+  .fluid-hero-lead {
+    display: block;
+    font-size: 0.96rem;
+    line-height: 1.55;
+    margin-bottom: 1.35rem;
+  }
+
+  .fluid-hero-actions {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.7rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .fluid-hero-actions .btn,
+  .fluid-hero-actions .btn-lg {
+    width: 100%;
+    min-height: 48px;
+    padding: 0.85rem 1.25rem;
+    font-size: 0.98rem;
+  }
+
+  .hero-certs-strip {
+    border-top: 1px solid var(--border-on-dark);
+    padding-top: 1.1rem;
+    width: 100%;
+    overflow: hidden;
+  }
+
+  .hero-trust-row {
+    display: flex;
+    flex-wrap: wrap;
+    font-size: 0.82rem;
+    gap: 0.45rem 0.55rem;
+    margin-bottom: 0.9rem;
+  }
+
+  .hero-certs-marquee {
+    width: 100%;
+    max-width: 100%;
+    overflow: hidden;
+    mask-image: linear-gradient(
+      to right,
+      transparent 0%,
+      #000 8%,
+      #000 92%,
+      transparent 100%
+    );
+    -webkit-mask-image: linear-gradient(
+      to right,
+      transparent 0%,
+      #000 8%,
+      #000 92%,
+      transparent 100%
+    );
+  }
+
+  .hero-certs-logos {
+    flex-wrap: nowrap;
+    width: max-content;
+    gap: 0.65rem;
+    animation: certsMarquee 18s linear infinite;
+  }
+
+  .hero-cert-pill.hero-cert-pill--clone {
+    display: inline-flex;
+  }
+
+  .hero-cert-pill {
+    flex-shrink: 0;
+    padding: 0.42rem 0.72rem;
+  }
+
+  .hero-cert-pill img {
+    height: 40px;
+  }
+
+  /* Subtle top-right botanical framing on mobile — never clashes with copy/buttons */
+  .fluid-hero .palm-canopy {
+    mask-image: linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, 0.72) 0%,
+      rgba(0, 0, 0, 0.28) 38%,
+      transparent 66%
+    );
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, 0.72) 0%,
+      rgba(0, 0, 0, 0.28) 38%,
+      transparent 66%
+    );
+  }
+
+  .fluid-hero .palm-layer-far {
+    opacity: 0.16;
+  }
+
+  .fluid-hero .palm-layer-near {
+    opacity: 0.22;
+  }
+
+  .fluid-hero .palm-scroll-left {
+    display: none;
+  }
+
+  .carousel-stage {
+    display: block;
+  }
+
+  .carousel-arrow {
+    display: none;
+  }
+
+  .carousel-track {
+    --slide-gap: 1rem;
+  }
+
+  .carousel-slide .fluid-line-card {
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    margin-inline: auto;
+    padding: 1.25rem;
+    gap: 1rem;
+    border-radius: 20px;
+  }
+
+  .fluid-line-media {
     order: -1;
+    width: 100%;
+    padding: 0.85rem;
+    border-radius: 14px;
+  }
+
+  .line-slide-link {
+    height: 180px;
+  }
+
+  .fluid-line-body h3 {
+    font-size: 1.32rem;
+    margin-bottom: 0.45rem;
+  }
+
+  .fluid-line-body p {
+    font-size: 0.92rem;
+    margin-bottom: 1.05rem;
+    line-height: 1.5;
+  }
+
+  .fluid-line-body .btn {
+    width: 100%;
+    min-height: 46px;
+  }
+
+  .process-step-btn {
+    padding: 0.95rem 1rem;
+  }
+
+  .process-step-head {
+    flex-wrap: nowrap;
+    align-items: center;
+  }
+
+  .process-step-name {
+    font-size: 1.02rem;
+  }
+
+  .process-step-control {
+    display: none;
+  }
+
+  .section-acai-royal--waves {
+    padding-block: 4.25rem;
+  }
+
+  .bowl-showcase {
+    max-width: 280px;
+    margin-inline: auto;
+  }
+}
+
+@keyframes certsMarquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
   }
 }
 
@@ -2518,4 +3034,233 @@ p {
   .header-actions .btn-primary {
     display: none;
   }
+}
+
+/* ============================================================
+   Home v2 (/2) — Deep Purple & Amazonian Green Theme
+   ============================================================ */
+.home-v2 {
+  background-color: var(--bg-acai-deep);
+  color: var(--text-on-dark);
+}
+
+.home-v2 .section-title {
+  color: var(--text-on-dark);
+}
+
+.home-v2 .section-lead {
+  color: var(--text-on-dark-muted);
+}
+
+.home-v2 .btn-outline {
+  color: var(--text-on-dark);
+  border-color: rgba(250, 247, 242, 0.36);
+  background-color: rgba(250, 247, 242, 0.06);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .home-v2 .btn-outline:hover {
+    background-color: rgba(250, 247, 242, 0.14);
+    border-color: var(--accent-gold);
+    color: #ffffff;
+  }
+}
+
+/* 1. Hero — Deep Açaí Purple */
+.home-v2 .fluid-hero {
+  background-color: #240b33;
+}
+
+.home-v2 .fluid-hero .palm-stem {
+  stroke: #348f3b;
+}
+
+.home-v2 .fluid-hero .palm-leaflet {
+  fill: #3ea646;
+  stroke: #266b2b;
+}
+
+.home-v2 .fluid-hero-title {
+  color: var(--text-on-dark);
+}
+
+.home-v2 .fluid-hero-lead {
+  color: var(--text-on-dark-muted);
+}
+
+.home-v2 .hero-trust-row {
+  color: #f2c438;
+}
+
+.home-v2 .hero-dot {
+  background-color: #d9385a;
+}
+
+.home-v2 .hero-certs-strip {
+  border-top-color: var(--border-on-dark);
+}
+
+.home-v2 .hero-cert-pill {
+  background-color: #faf7f2;
+  border-color: rgba(250, 247, 242, 0.25);
+}
+
+.home-v2 .hero-fluid-svg path:first-child {
+  fill: #6a2891;
+  opacity: 0.35;
+}
+
+.home-v2 .hero-fluid-svg path:last-child {
+  fill: #36134b;
+}
+
+/* 2. Produtos — Deep Amazonian Green (#1A4D20) with Purple Cards */
+.home-v2 .section:nth-of-type(2) .section-lead {
+  color: #d3ecd5;
+}
+
+.home-v2 .fluid-line-card {
+  background-color: #2d1040;
+  border-color: rgba(217, 164, 4, 0.28);
+}
+
+.home-v2 .fluid-line-body h3 {
+  color: var(--text-on-dark);
+}
+
+.home-v2 .fluid-line-body p {
+  color: var(--text-on-dark-muted);
+}
+
+.home-v2 .carousel-line-label {
+  color: #f2bd1d;
+}
+
+.home-v2 .fluid-line-media {
+  background-color: #faf7f2;
+}
+
+.home-v2 .carousel-arrow {
+  background-color: #36134b;
+  border-color: rgba(250, 247, 242, 0.28);
+  color: var(--text-on-dark);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .home-v2 .fluid-line-card:hover {
+    border-color: var(--accent-gold);
+    box-shadow: 0 18px 36px -10px rgba(15, 4, 24, 0.55);
+  }
+  .home-v2 .carousel-arrow:hover {
+    background-color: var(--accent-gold);
+    border-color: var(--accent-gold);
+    color: #1a1122;
+  }
+}
+
+.home-v2 .line-carousel-dot {
+  background-color: rgba(250, 247, 242, 0.45);
+}
+
+.home-v2 .line-carousel-dot.is-active {
+  background-color: var(--accent-gold);
+}
+
+/* 3. Processo em 6 etapas — Royal Açaí Purple (#36134B) */
+.home-v2 .section-fluid-tint {
+  background-color: #36134b;
+}
+
+.home-v2 .process-step-btn {
+  background-color: rgba(36, 11, 51, 0.55);
+  border-color: rgba(250, 247, 242, 0.16);
+}
+
+.home-v2 .process-step-btn.is-active {
+  background-color: #240b33;
+  border-color: #82e68a;
+  box-shadow: 0 14px 30px -8px rgba(12, 3, 18, 0.6);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .home-v2 .process-step-btn:hover {
+    background-color: #2a0d3b;
+    border-color: var(--accent-gold);
+  }
+}
+
+.home-v2 .process-step-index {
+  background-color: rgba(250, 247, 242, 0.12);
+  color: var(--accent-gold);
+}
+
+.home-v2 .process-step-chevron {
+  color: var(--text-on-dark-muted);
+}
+
+.home-v2 .process-step-btn.is-active .process-step-chevron {
+  color: #82e68a;
+}
+
+.home-v2 .process-step-name {
+  color: var(--text-on-dark);
+}
+
+.home-v2 .process-step-control {
+  color: #82e68a;
+}
+
+.home-v2 .process-step-summary {
+  color: var(--text-on-dark-muted);
+}
+
+.home-v2 .process-visual-panel {
+  background-color: #ffffff;
+  border-color: rgba(217, 164, 4, 0.45);
+  box-shadow: 0 20px 42px -12px rgba(12, 3, 18, 0.55);
+}
+
+/* 4. Benefícios e Nutrientes — Leaf Green (#266B2B) with Purple Cards */
+.home-v2 .section-acai-royal {
+  background: radial-gradient(
+    circle at 22% 45%,
+    #2f7f36 0%,
+    #266b2b 58%,
+    #1a4d20 100%
+  );
+}
+
+.home-v2 .section-acai-royal .section-lead {
+  color: #e1f2e2;
+}
+
+.home-v2 .section-acai-royal .nutrient-box {
+  background-color: rgba(36, 11, 51, 0.46);
+  border-color: rgba(250, 247, 242, 0.18);
+}
+
+.home-v2 .section-acai-royal .nutrient-box h4 {
+  color: #f2bd1d;
+}
+
+.home-v2 .section-acai-royal .nutrient-box p {
+  color: var(--text-on-dark);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .home-v2 .section-acai-royal .nutrient-box:hover {
+    background-color: rgba(36, 11, 51, 0.72);
+    border-color: #d9385a;
+  }
+}
+
+/* 5. Exportação Global — Deep Açaí Purple (#240B33) */
+.home-v2-export {
+  background-color: #240b33;
+}
+
+.home-v2 .fluid-export-frame {
+  background-color: #36134b;
+  border-color: rgba(217, 164, 4, 0.35);
+  box-shadow: 0 20px 40px -12px rgba(10, 2, 16, 0.6);
 }

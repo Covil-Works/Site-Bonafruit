@@ -13,6 +13,7 @@ export function App() {
       <Layout>
         <Routes>
           <Route path="/" element={<HomePage />} />
+          <Route path="/2" element={<HomePage variant="purple" />} />
           <Route path="/sobre-nos" element={<AboutPage />} />
           <Route path="/produtos" element={<ProductsPage />} />
           <Route path="/produtos/:slug" element={<ProductDetailPage />} />

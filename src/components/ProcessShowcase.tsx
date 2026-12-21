@@ -1,6 +1,11 @@
-import { useState, type CSSProperties } from 'react';
+import {
+  useEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+} from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, ChevronDown } from 'lucide-react';
 import { PRODUCTION_STEPS } from '../data/bonafruit';
 import { useReveal } from '../hooks/useReveal';
 
@@ -228,8 +233,79 @@ function StepVectorArt({ stepIndex }: { stepIndex: number }) {
 
 export function ProcessShowcase() {
   const [activeIndex, setActiveIndex] = useState(0);
-  const reveal = useReveal();
+  const reveal = useReveal(0.04);
   const activeStep = PRODUCTION_STEPS[activeIndex];
+  const stepRefs = useRef<Array<HTMLButtonElement | null>>([]);
+  const activeIndexRef = useRef(activeIndex);
+  const lockUntilRef = useRef(0);
+
+  activeIndexRef.current = activeIndex;
+
+  useEffect(() => {
+    const mobileQuery = window.matchMedia('(max-width: 900px)');
+    let rafId = 0;
+
+    const evaluateCenterStep = () => {
+      rafId = 0;
+      if (!mobileQuery.matches) return;
+      if (performance.now() < lockUntilRef.current) return;
+
+      const focalY = window.innerHeight * 0.44;
+      const currentIdx = activeIndexRef.current;
+      let candidateIdx = -1;
+      let bestDist = Infinity;
+
+      for (let i = 0; i < PRODUCTION_STEPS.length; i++) {
+        const el = stepRefs.current[i];
+        if (!el) continue;
+        const rect = el.getBoundingClientRect();
+        if (rect.bottom < 0 || rect.top > window.innerHeight) continue;
+
+        if (focalY >= rect.top && focalY <= rect.bottom) {
+          candidateIdx = i;
+          bestDist = 0;
+          break;
+        }
+
+        const center = (rect.top + rect.bottom) / 2;
+        const dist = Math.abs(center - focalY);
+        if (dist < bestDist) {
+          bestDist = dist;
+          candidateIdx = i;
+        }
+      }
+
+      if (candidateIdx !== -1 && candidateIdx !== currentIdx) {
+        // Brief cooldown so the 380ms expand/collapse animation plays smoothly without jitter
+        lockUntilRef.current = performance.now() + 420;
+        setActiveIndex(candidateIdx);
+      }
+    };
+
+    const onScroll = () => {
+      if (!mobileQuery.matches) return;
+      if (!rafId) {
+        rafId = window.requestAnimationFrame(evaluateCenterStep);
+      }
+    };
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      if (rafId) window.cancelAnimationFrame(rafId);
+    };
+  }, []);
+
+  const handleSelect = (idx: number) => {
+    lockUntilRef.current = performance.now() + 550;
+    setActiveIndex(idx);
+  };
+
+  const handleHover = (idx: number) => {
+    if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      setActiveIndex(idx);
+    }
+  };
 
   return (
     <section className="section section-fluid-tint">
@@ -260,19 +336,42 @@ export function ProcessShowcase() {
               return (
                 <button
                   key={item.step}
+                  ref={(el) => {
+                    stepRefs.current[idx] = el;
+                  }}
                   type="button"
                   role="tab"
                   aria-selected={isActive}
                   className={`process-step-btn ${isActive ? 'is-active' : ''}`}
                   style={{ '--reveal-delay': STEP_DELAYS[idx] ?? '180ms' } as CSSProperties}
-                  onClick={() => setActiveIndex(idx)}
-                  onMouseEnter={() => setActiveIndex(idx)}
+                  onClick={() => handleSelect(idx)}
+                  onMouseEnter={() => handleHover(idx)}
                 >
                   <div className="process-step-head">
-                    <span className="process-step-name">{item.title}</span>
-                    <span className="process-step-control">{item.controlPoint}</span>
+                    <span className="process-step-title-group">
+                      <span className="process-step-index mono">{item.step}</span>
+                      <span className="process-step-name">{item.title}</span>
+                    </span>
+                    <span className="process-step-control-group">
+                      <span className="process-step-control">{item.controlPoint}</span>
+                      <ChevronDown
+                        size={18}
+                        className="process-step-chevron"
+                        aria-hidden="true"
+                      />
+                    </span>
                   </div>
                   <p className="process-step-summary">{item.summary}</p>
+                  <div
+                    className="process-step-mobile-collapse"
+                    aria-hidden={!isActive}
+                  >
+                    <div className="process-step-mobile-collapse-inner">
+                      <div className="process-step-mobile-art">
+                        <StepVectorArt stepIndex={idx} />
+                      </div>
+                    </div>
+                  </div>
                 </button>
               );
             })}
