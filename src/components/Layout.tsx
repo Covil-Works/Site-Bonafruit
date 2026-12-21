@@ -236,7 +236,10 @@ export function Layout({ children }: LayoutProps) {
             <span>
               © 2026 {COMPANY.legalName} — Todos os direitos reservados.
             </span>
-            <span>Protótipo Institucional · Baseado nos ativos oficiais</span>
+            <span>
+              Protótipo confidencial · Desenvolvido por Covil Works — Reprodução
+              não autorizada proibida
+            </span>
           </div>
         </div>
       </footer>

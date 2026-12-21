@@ -1,4 +1,23 @@
 {
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow, noarchive, nosnippet, noimageindex, noai, noimageai"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "X-Copyright",
+          "value": "Copyright (c) 2026 Covil Works. All rights reserved. Confidential prototype."
+        }
+      ]
+    }
+  ],
   "rewrites": [
     {
       "source": "/(.*)",
