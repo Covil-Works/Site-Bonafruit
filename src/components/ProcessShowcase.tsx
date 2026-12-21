@@ -13,7 +13,7 @@ function StepVectorArt({ stepIndex }: { stepIndex: number }) {
         <img
           src="/images/etapa-colheita.png"
           alt="Ilustração flat design da colheita de açaí na palmeira"
-          className="process-png"
+          className="process-png process-png--sway"
           decoding="async"
         />
       );

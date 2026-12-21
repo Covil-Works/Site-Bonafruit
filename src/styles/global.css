@@ -2219,6 +2219,20 @@ p {
   50% { transform: scale(1.04) rotate(2deg); }
 }
 
+@keyframes palmBreeze {
+  0%, 100% {
+    transform: rotate(-1.1deg) translateY(0px);
+  }
+  50% {
+    transform: rotate(1.1deg) translateY(-3px);
+  }
+}
+
+.process-png--sway {
+  transform-origin: 56% 94%;
+  animation: palmBreeze 4.6s ease-in-out infinite;
+}
+
 .svg-sway {
   transform-origin: 95px 196px;
   animation: svgSway 4.2s ease-in-out infinite;
@@ -2265,6 +2279,7 @@ p {
     animation: fadeOnly 220ms ease-out both;
   }
 
+  .process-png--sway,
   .svg-sway,
   .svg-float,
   .svg-wave,
