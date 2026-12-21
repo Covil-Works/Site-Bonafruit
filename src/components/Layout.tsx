@@ -2,6 +2,7 @@ import { useState, useEffect, type ReactNode } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { Instagram, Menu, MessageCircle, X } from 'lucide-react';
 import { COMPANY, buildWhatsAppUrl } from '../data/bonafruit';
+import { WhatsAppWidget } from './WhatsAppWidget';
 
 interface LayoutProps {
   children: ReactNode;
@@ -225,16 +226,7 @@ export function Layout({ children }: LayoutProps) {
         </div>
       </footer>
 
-      <a
-        href={whatsappGeneralUrl}
-        target="_blank"
-        rel="noreferrer"
-        className="whatsapp-float"
-        aria-label="Falar com a Bonafruit no WhatsApp"
-      >
-        <MessageCircle size={20} />
-        <span>WhatsApp Comercial</span>
-      </a>
+      <WhatsAppWidget />
     </div>
   );
 }

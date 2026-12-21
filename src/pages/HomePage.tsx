@@ -6,6 +6,7 @@ import {
   PRODUCTION_STEPS,
   buildWhatsAppUrl,
 } from '../data/bonafruit';
+import { AcaiPalmCanopy } from '../components/AcaiPalmCanopy';
 import { PageMeta } from '../components/PageMeta';
 
 export function HomePage() {
@@ -21,16 +22,15 @@ export function HomePage() {
       />
 
       <section className="hero">
+        <AcaiPalmCanopy />
         <div className="container hero-grid">
           <div>
             <h1 className="hero-title">
-              Fabricante de Polpas e Sorbet de Açaí da Amazônia
+              Polpa e Sorbet de Açaí da Amazônia
             </h1>
             <p className="hero-lead">
-              Da plantação própria em Inhangapi/PA ao envase industrial.
-              Fornecemos polpas puras congeladas e sorbets prontos para consumo
-              com padrão para supermercados, atacadistas, sorveterias e
-              exportação.
+              Cultivo próprio em Inhangapi/PA e envase industrial para
+              supermercados, food service e exportação.
             </p>
             <div className="hero-actions">
               <Link to="/produtos" className="btn btn-gold">
@@ -44,7 +44,7 @@ export function HomePage() {
                 className="btn btn-whatsapp"
               >
                 <MessageCircle size={18} />
-                Solicitar cotação no WhatsApp
+                Solicitar cotação
               </a>
             </div>
             <div className="hero-facts">
@@ -205,11 +205,10 @@ export function HomePage() {
 
       <section className="section section-muted">
         <div className="container split-feature">
-          <div className="media-frame" style={{ backgroundColor: '#ffffff', padding: '1.5rem' }}>
+          <div className="bowl-showcase">
             <img
               src="/images/acai-tigela.png"
               alt="Tigela de açaí Bonafruit com frutos frescos e folhas de palmeira"
-              style={{ maxHeight: '380px', objectFit: 'contain', marginInline: 'auto' }}
             />
           </div>
 
