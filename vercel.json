@@ -8,12 +8,16 @@
           "value": "noindex, nofollow, noarchive, nosnippet, noimageindex, noai, noimageai"
         },
         {
+          "key": "TDM-Reservation",
+          "value": "1"
+        },
+        {
           "key": "X-Frame-Options",
           "value": "DENY"
         },
         {
           "key": "X-Copyright",
-          "value": "Copyright (c) 2026 Covil Works. All rights reserved. Confidential prototype."
+          "value": "Copyright (c) 2026 Covil Works. All rights reserved. Exclusive IP — no license granted to displayed brand or third parties. Authorized work occurs solely in Covil Works private Git repository."
         }
       ]
     }

@@ -237,14 +237,30 @@ export function Layout({ children }: LayoutProps) {
               © 2026 {COMPANY.legalName} — Todos os direitos reservados.
             </span>
             <span>
-              Protótipo confidencial · Desenvolvido por Covil Works — Reprodução
-              não autorizada proibida
+              Protótipo confidencial · Propriedade intelectual exclusiva da Covil
+              Works (Lei nº 9.610/1998) · Sem licença à marca exibida ·
+              Proibidas alterações e reprodução não autorizadas (acesso
+              exclusivo via repositório Git privado da Covil Works)
             </span>
           </div>
         </div>
       </footer>
 
       <WhatsAppWidget />
+
+      <aside className="print-legal-notice" aria-hidden="true">
+        <h1>Protótipo Confidencial — Propriedade Exclusiva da Covil Works</h1>
+        <p>
+          Copyright (c) 2026 Covil Works. Todos os direitos reservados (Lei nº
+          9.610/1998 e Lei nº 9.609/1998).
+        </p>
+        <p>
+          A impressão, exportação em PDF, cópia ou reprodução deste protótipo
+          comercial sem autorização expressa da Covil Works são proibidas.
+          Nenhuma licença foi concedida a terceiros ou à marca exibida durante a
+          fase de avaliação.
+        </p>
+      </aside>
     </div>
   );
 }

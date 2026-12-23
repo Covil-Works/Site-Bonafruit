@@ -4013,3 +4013,31 @@ p {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* Print protection */
+.print-legal-notice {
+  display: none;
+}
+
+@media print {
+  .app-shell > *:not(.print-legal-notice) {
+    display: none !important;
+  }
+
+  .print-legal-notice {
+    display: block !important;
+    padding: 3rem 2rem;
+    font-family: var(--font-sans);
+    color: #1a1025;
+  }
+
+  .print-legal-notice h1 {
+    font-size: 1.35rem;
+    margin-bottom: 1rem;
+  }
+
+  .print-legal-notice p {
+    font-size: 0.95rem;
+    margin-bottom: 0.75rem;
+  }
+}
